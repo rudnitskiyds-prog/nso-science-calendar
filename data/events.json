@@ -1,8 +1,8 @@
 {
  "meta": {
-  "updatedAt": "2026-12-11T19:00:00+03:00",
+  "updatedAt": "2026-12-11",
   "radarRun": "2026-10-30T06:02:47.129Z",
-  "total": 277
+  "total": 290
  },
  "events": [
   {
@@ -9309,6 +9309,438 @@
     "radar"
    ],
    "check": "Условия и даты ещё не подтверждены на сайте организатора.",
+   "speak": true
+  },
+  {
+   "id": "hhh-mezhdunarodnaya-molodezhnaya-nauchno-prakticheskaya-konf",
+   "title": "ХХХ Международная молодежная научно-практическая конференция «МБИ Симпозиум - 2026»",
+   "org": "Международный банковский институт имени Анатолия Собчака",
+   "city": "",
+   "kind": "conf",
+   "topics": [
+    "multi"
+   ],
+   "format": "unknown",
+   "deadline": "2026-12-11",
+   "deadlineApprox": false,
+   "start": "2026-12-16",
+   "end": "2026-12-16",
+   "whenLabel": "16 дек",
+   "level": "Международная",
+   "eligibility": "check",
+   "fee": "unk",
+   "award": "unk",
+   "url": "https://www.sibupk.su/upload/medialibrary/28b/d0000qcmsbqw7hss8710i3tqy7619zqi/11.pdf",
+   "regUrl": null,
+   "theses": null,
+   "note": "Найдено автоматически в рассылке. Условия участия, оргвзнос и правила для бакалавров сверьте по информационному письму.",
+   "verified": null,
+   "checkedAt": null,
+   "flags": [],
+   "added": "2026-12-11",
+   "sources": [
+    "sibupk"
+   ],
+   "eligText": "",
+   "speak": true
+  },
+  {
+   "id": "iii-mezhdunarodnaya-nauchnaya-konferenciya-po-istorii-narodn",
+   "title": "III Международная научная конференция по истории народного хозяйства и экономических учений «Модели регулирования экономики в мировой теории и практике»",
+   "org": "Московский государственный университет имени М. В. Ломоносова",
+   "city": "",
+   "kind": "conf",
+   "topics": [
+    "econ",
+    "hum"
+   ],
+   "format": "unknown",
+   "deadline": "2026-12-15",
+   "deadlineApprox": false,
+   "start": "2027-02-16",
+   "end": "2027-02-17",
+   "whenLabel": "16–17 фев",
+   "level": "Международная",
+   "eligibility": "check",
+   "fee": "unk",
+   "award": "unk",
+   "url": "https://www.sibupk.su/upload/medialibrary/984/uon6qererdkjpiy39dxuw8m31nm74s50/19.pdf",
+   "regUrl": null,
+   "theses": null,
+   "note": "Найдено автоматически в рассылке. Условия участия, оргвзнос и правила для бакалавров сверьте по информационному письму.",
+   "verified": null,
+   "checkedAt": null,
+   "flags": [],
+   "added": "2026-12-11",
+   "sources": [
+    "sibupk"
+   ],
+   "eligText": "",
+   "speak": true
+  },
+  {
+   "id": "viii-vserossiyskaya-nauchno-prakticheskaya-konferenciya-stud",
+   "title": "VIII Всероссийская научно-практическая конференция студентов «Юридическая наука и практика в XXI веке», приуроченная к Году единства народов России",
+   "org": "Омский юридический колледж",
+   "city": "",
+   "kind": "conf",
+   "topics": [
+    "law"
+   ],
+   "format": "unknown",
+   "deadline": "2026-12-20",
+   "deadlineApprox": false,
+   "start": "2026-12-25",
+   "end": "2026-12-25",
+   "whenLabel": "25 дек",
+   "level": "Всероссийская",
+   "eligibility": "check",
+   "fee": "unk",
+   "award": "unk",
+   "url": "https://www.sibupk.su/upload/medialibrary/e4e/0wubnhvski9pnabcvi2e719wv754f5gp/3.pdf",
+   "regUrl": null,
+   "theses": null,
+   "note": "Найдено автоматически в рассылке. Условия участия, оргвзнос и правила для бакалавров сверьте по информационному письму.",
+   "verified": null,
+   "checkedAt": null,
+   "flags": [],
+   "added": "2026-12-11",
+   "sources": [
+    "sibupk"
+   ],
+   "eligText": "",
+   "speak": true
+  },
+  {
+   "id": "xxvi-mezhdunarodnaya-nauchnaya-konferenciya-modernizaciya-ro",
+   "title": "XXVI Международная научная конференция «Модернизация России в условиях формирования нового мирового порядка»",
+   "org": "ИНИОН РАН",
+   "city": "",
+   "kind": "conf",
+   "topics": [
+    "multi"
+   ],
+   "format": "unknown",
+   "deadline": "2026-12-23",
+   "deadlineApprox": false,
+   "start": "2027-01-26",
+   "end": "2027-01-27",
+   "whenLabel": "26–27 янв",
+   "level": "Международная",
+   "eligibility": "check",
+   "fee": "unk",
+   "award": "unk",
+   "url": "https://inion.ru/ru/about/news/xxvi-mezhdunarodnaia-nauchnaia-konferentciia-modernizatciia-rossii-v-usloviiakh-formirovaniia-novogo-mirovogo-poriadka/",
+   "regUrl": null,
+   "theses": null,
+   "note": "Найдено автоматически в рассылке. Условия участия, оргвзнос и правила для бакалавров сверьте по информационному письму.",
+   "verified": null,
+   "checkedAt": null,
+   "flags": [],
+   "added": "2026-12-11",
+   "sources": [
+    "hub"
+   ],
+   "eligText": "",
+   "speak": true
+  },
+  {
+   "id": "konferenciya-prikladnaya-ekonometrika",
+   "title": "Конференция «Прикладная эконометрика»",
+   "org": "Департамент прикладной экономики Факультета экономических наук НИУ ВШЭ",
+   "city": "",
+   "kind": "conf",
+   "topics": [
+    "econ"
+   ],
+   "format": "unknown",
+   "deadline": "2026-12-25",
+   "deadlineApprox": false,
+   "start": "2027-04-23",
+   "end": "2027-04-24",
+   "whenLabel": "23–24 апр",
+   "level": "Не указан",
+   "eligibility": "check",
+   "fee": "unk",
+   "award": "unk",
+   "url": "https://ae.hse.ru/",
+   "regUrl": null,
+   "theses": null,
+   "note": "Найдено автоматически в рассылке. Условия участия, оргвзнос и правила для бакалавров сверьте по информационному письму.",
+   "verified": null,
+   "checkedAt": null,
+   "flags": [],
+   "added": "2026-12-11",
+   "sources": [
+    "hub"
+   ],
+   "eligText": "",
+   "speak": true
+  },
+  {
+   "id": "xv-mezhdunarodnaya-nauchno-prakticheskaya-konferenciya-bor-b",
+   "title": "XV Международная научно-практическая конференция «Борьба с преступностью: теория и практика»",
+   "org": "Могилевский институт Министерства внутренних дел Республики Беларусь",
+   "city": "",
+   "kind": "conf",
+   "topics": [
+    "law"
+   ],
+   "format": "unknown",
+   "deadline": "2027-01-15",
+   "deadlineApprox": false,
+   "start": "2027-04-15",
+   "end": "2027-04-16",
+   "whenLabel": "15–16 апр",
+   "level": "Международная",
+   "eligibility": "check",
+   "fee": "unk",
+   "award": "unk",
+   "url": "https://www.sibupk.su/upload/medialibrary/5f6/rlb1wx7awsjp0zpppfelw02x0t21943h/15.pdf",
+   "regUrl": null,
+   "theses": null,
+   "note": "Найдено автоматически в рассылке. Условия участия, оргвзнос и правила для бакалавров сверьте по информационному письму.",
+   "verified": null,
+   "checkedAt": null,
+   "flags": [],
+   "added": "2026-12-11",
+   "sources": [
+    "sibupk"
+   ],
+   "eligText": "",
+   "speak": true
+  },
+  {
+   "id": "x-mezhdunarodnaya-nauchno-prakticheskaya-konferenciya-pravov",
+   "title": "X Международная научно-практическая конференция «Правовая культура в современном обществе»",
+   "org": "Могилевский институт Министерства внутренних дел Республики Беларусь",
+   "city": "",
+   "kind": "conf",
+   "topics": [
+    "law",
+    "soc"
+   ],
+   "format": "unknown",
+   "deadline": "2027-01-15",
+   "deadlineApprox": false,
+   "start": "2027-04-15",
+   "end": "2027-04-16",
+   "whenLabel": "15–16 апр",
+   "level": "Международная",
+   "eligibility": "check",
+   "fee": "unk",
+   "award": "unk",
+   "url": "https://www.sibupk.su/upload/medialibrary/e64/v3n3lt3li9kdfsdu3mz6ltbu94nycax1/19.pdf",
+   "regUrl": null,
+   "theses": null,
+   "note": "Найдено автоматически в рассылке. Условия участия, оргвзнос и правила для бакалавров сверьте по информационному письму.",
+   "verified": null,
+   "checkedAt": null,
+   "flags": [],
+   "added": "2026-12-11",
+   "sources": [
+    "sibupk"
+   ],
+   "eligText": "",
+   "speak": true
+  },
+  {
+   "id": "xxi-mezhdunarodnaya-nauchnaya-konferenciya-sorokinskie-chten",
+   "title": "XXI Международная научная конференция «Сорокинские чтения»: «Традиции в современности: социологические перспективы изучения ценностных основ российского общества»",
+   "org": "Московский государственный университет имени М.В. Ломоносова, Социологический факультет, Кафедра современной социологии МГУ имени М.В. Ломоносова",
+   "city": "",
+   "kind": "conf",
+   "topics": [
+    "soc"
+   ],
+   "format": "unknown",
+   "deadline": "2027-01-30",
+   "deadlineApprox": false,
+   "start": "2027-02-18",
+   "end": "2027-02-18",
+   "whenLabel": "18 фев",
+   "level": "Международная",
+   "eligibility": "check",
+   "fee": "unk",
+   "award": "unk",
+   "url": "https://conf.msu.ru/rus/event/10753/",
+   "regUrl": null,
+   "theses": null,
+   "note": "Найдено автоматически в рассылке. Условия участия, оргвзнос и правила для бакалавров сверьте по информационному письму.",
+   "verified": null,
+   "checkedAt": null,
+   "flags": [],
+   "added": "2026-12-11",
+   "sources": [
+    "hub"
+   ],
+   "eligText": "",
+   "speak": true
+  },
+  {
+   "id": "vserossiyskaya-nauchnaya-konferenciya-p-p-semenov-tyan-shans",
+   "title": "Всероссийская научная конференция «П.П. Семенов-Тян-Шанский как выдающийся отечественный экономист-практик и государственный деятель»",
+   "org": "ИНИОН РАН",
+   "city": "",
+   "kind": "conf",
+   "topics": [
+    "econ",
+    "law"
+   ],
+   "format": "unknown",
+   "deadline": "2027-02-01",
+   "deadlineApprox": false,
+   "start": "2027-02-16",
+   "end": "2027-02-16",
+   "whenLabel": "16 фев",
+   "level": "Всероссийская",
+   "eligibility": "check",
+   "fee": "unk",
+   "award": "unk",
+   "url": "https://inion.ru/ru/about/news/vserossiiskaia-nauchnaia-konferentciia-p.p-semenov-tian-shanskii-kak-vydaiushchiisia-otechestvennyi-ekonomist-praktik-i/",
+   "regUrl": null,
+   "theses": null,
+   "note": "Найдено автоматически в рассылке. Условия участия, оргвзнос и правила для бакалавров сверьте по информационному письму.",
+   "verified": null,
+   "checkedAt": null,
+   "flags": [],
+   "added": "2026-12-11",
+   "sources": [
+    "hub"
+   ],
+   "eligText": "",
+   "speak": true
+  },
+  {
+   "id": "nacional-naya-nauchno-prakticheskaya-konferenciya-issledovat",
+   "title": "Национальная научно-практическая конференция «Исследовательский потенциал современной науки в условиях цифровизации»",
+   "org": "Институт бизнеса и информационных систем",
+   "city": "",
+   "kind": "conf",
+   "topics": [
+    "econ"
+   ],
+   "format": "unknown",
+   "deadline": "2027-02-15",
+   "deadlineApprox": false,
+   "start": "2027-02-17",
+   "end": "2027-02-17",
+   "whenLabel": "17 фев",
+   "level": "Всероссийская",
+   "eligibility": "check",
+   "fee": "unk",
+   "award": "unk",
+   "url": "https://www.sibupk.su/upload/medialibrary/82e/cj1bhasbu9ow2z56t68xdyqy9y7alxwq/2.pdf",
+   "regUrl": null,
+   "theses": null,
+   "note": "Найдено автоматически в рассылке. Условия участия, оргвзнос и правила для бакалавров сверьте по информационному письму.",
+   "verified": null,
+   "checkedAt": null,
+   "flags": [],
+   "added": "2026-12-11",
+   "sources": [
+    "sibupk"
+   ],
+   "eligText": "",
+   "speak": true
+  },
+  {
+   "id": "vserossiyskaya-nauchnaya-konferenciya-granicy-politicheskogo",
+   "title": "Всероссийская научная конференция «Границы политического в меняющихся обществах (100-летию выхода «Понятия политического» Карла Шмитта посвящается)",
+   "org": "Социологический институт РАН – филиал ФНИСЦ РАН",
+   "city": "",
+   "kind": "conf",
+   "topics": [
+    "multi"
+   ],
+   "format": "unknown",
+   "deadline": "2027-02-15",
+   "deadlineApprox": false,
+   "start": "2027-03-25",
+   "end": "2027-03-26",
+   "whenLabel": "25–26 мар",
+   "level": "Всероссийская",
+   "eligibility": "check",
+   "fee": "unk",
+   "award": "unk",
+   "url": "https://forms.socinst.ru/form/view?id=20",
+   "regUrl": null,
+   "theses": null,
+   "note": "Найдено автоматически в рассылке. Условия участия, оргвзнос и правила для бакалавров сверьте по информационному письму.",
+   "verified": null,
+   "checkedAt": null,
+   "flags": [],
+   "added": "2026-12-11",
+   "sources": [
+    "hub"
+   ],
+   "eligText": "",
+   "speak": true
+  },
+  {
+   "id": "xv-vserossiyskaya-konferenciya-studentov-i-molodyh-uchenyh-r",
+   "title": "XV Всероссийская конференция студентов и молодых учёных «Россия и мир: история и современность»",
+   "org": "Сургутский государственный педагогический университет",
+   "city": "",
+   "kind": "conf",
+   "topics": [
+    "hum"
+   ],
+   "format": "unknown",
+   "deadline": "2027-03-01",
+   "deadlineApprox": false,
+   "start": "2027-04-23",
+   "end": "2027-04-23",
+   "whenLabel": "23 апр",
+   "level": "Всероссийская",
+   "eligibility": "check",
+   "fee": "unk",
+   "award": "unk",
+   "url": "https://www.sibupk.su/upload/medialibrary/cd4/60td7o5zst0fhx7t30m42yzsmahcp0ie/14.pdf",
+   "regUrl": null,
+   "theses": null,
+   "note": "Найдено автоматически в рассылке. Условия участия, оргвзнос и правила для бакалавров сверьте по информационному письму.",
+   "verified": null,
+   "checkedAt": null,
+   "flags": [],
+   "added": "2026-12-11",
+   "sources": [
+    "sibupk"
+   ],
+   "eligText": "",
+   "speak": true
+  },
+  {
+   "id": "ii-peterburgskiy-mezhdunarodnyy-sociologicheskiy-forum-mnogo",
+   "title": "II Петербургский международный социологический форум «Многомерная идентичность России и мира»",
+   "org": "Отделение общественных наук Российской академии наук, Федеральное агентство по делам национальностей, Федеральный научно-исследовательский социологический центр Российской академии наук, Санкт-Петербургский государственный университет, Социологический институт РАН – филиал ФНИСЦ РАН",
+   "city": "",
+   "kind": "forum",
+   "topics": [
+    "soc"
+   ],
+   "format": "unknown",
+   "deadline": "2027-05-11",
+   "deadlineApprox": false,
+   "start": "2027-06-24",
+   "end": "2027-06-26",
+   "whenLabel": "24–26 июн",
+   "level": "Международная",
+   "eligibility": "check",
+   "fee": "unk",
+   "award": "unk",
+   "url": "https://socinst.ru/conferences/socforum2027",
+   "regUrl": null,
+   "theses": null,
+   "note": "Найдено автоматически в рассылке. Условия участия, оргвзнос и правила для бакалавров сверьте по информационному письму.",
+   "verified": null,
+   "checkedAt": null,
+   "flags": [],
+   "added": "2026-12-11",
+   "sources": [
+    "hub"
+   ],
+   "eligText": "",
    "speak": true
   }
  ]
