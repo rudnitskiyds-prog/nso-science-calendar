@@ -1,0 +1,538 @@
+/* НСО · Научный календарь — приложение без зависимостей и без сборки. */
+(() => {
+"use strict";
+const DATA = window.__DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MONTHS_G = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const MONTHS = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const MSHORT = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+const L = {
+  topic:{econ:"Экономика и финансы",mgmt:"Менеджмент",gov:"Госуправление",soc:"Социология и общество",pol:"Политология и МО",law:"Право",hum:"Гуманитарные науки",multi:"Многопрофильные"},
+  kind:{conf:"Конференция",contest:"Конкурс",forum:"Форум",round:"Круглый стол"},
+  fmt:{remote:"Только онлайн",hybrid:"Можно онлайн",absent:"Очно или заочно",offline:"Только очно",unknown:"Формат не указан"},
+  fee:{free:"Бесплатно",talk:"Доклад бесплатно, статья платно",unk:"Оргвзнос — уточнить"},
+  aw:{both:"Сертификат и диплом",cert:"Сертификат",dipl:"Диплом лучшим",prize:"Призы",unk:"—"},
+  el:{yes:"Да",cond:"С научным руководителем",check:"Уточнить у оргкомитета"},
+  status:{want:"Интересно",prep:"Готовлю",sent:"Подал",done:"Выступил"}
+};
+const STEPS = [["abstract","Подготовить тезисы / статью"],["advisor","Согласовать с научным руководителем"],["form","Заполнить заявку"],["fee","Проверить оргвзнос и условия"],["sent","Отправить и сохранить подтверждение"]];
+const RESULTS = ["Участник","Сертификат участника","Диплом I степени","Диплом II степени","Диплом III степени","Лауреат","Победитель","Благодарность / спецприз"];
+const VIEWS = [
+  {id:"feed",name:"Лента",icon:"M4 6h16M4 12h16M4 18h10"},
+  {id:"calendar",name:"Календарь",icon:"M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 2v4M16 2v4"},
+  {id:"me",name:"Под мою тему",icon:"m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"},
+  {id:"tracker",name:"Трекер",icon:"M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"},
+  {id:"portfolio",name:"Портфолио",icon:"M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 6V4h6v2M3 13h18"}
+];
+const ic = d => `<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+const I = {
+  globe:ic("M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"),
+  pin:ic("M12 21s7-6 7-11.5a7 7 0 1 0-14 0C5 15 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"),
+  coin:ic("M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 12h6"),
+  award:ic("M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5"),
+  cap:ic("M2 9l10-5 10 5-10 5zM6 11.5V16c1.5 2 10.5 2 12 0v-4.5"),
+  bm:ic("M6 4h12v17l-6-4-6 4z"),
+  x:ic("M6 6l12 12M18 6 6 18"),
+  left:ic("m15 6-6 6 6 6"),right:ic("m9 6 6 6-6 6"),
+  ext:ic("M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"),
+  cal:ic("M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 2v4M16 2v4"),
+  link:ic("M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"),
+  copy:ic("M9 9h10v11H9zM5 15V4h10"),
+  sun:ic("M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"),
+  moon:ic("M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"),
+  check:ic("m5 12 5 5 9-10")
+};
+
+/* ───── хранилище ───── */
+const ls = (k, d) => { try { const v = localStorage.getItem("nsoc-" + k); return v == null ? d : JSON.parse(v); } catch { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem("nsoc-" + k, JSON.stringify(v)); } catch {} };
+let tracker = ls("tracker", {});            // id -> want|prep|sent|done
+let notes = ls("notes", {});                // id -> text
+let steps = ls("steps", {});                // id -> {abstract:true,...}
+let results = ls("results", {});            // id -> {res,pub,talk}
+let custom = ls("custom", []);              // свои участия вне базы
+let profile = ls("profile", {name:"",uni:"",course:"3",advisor:"",topic:""});
+const ui = Object.assign({view:"feed",scope:"open",topic:"",kind:"",format:"",sort:"deadline",chips:{}}, ls("ui", {}));
+ui.chips = ui.chips || {};
+const saveUI = () => lsSet("ui", {scope:ui.scope,topic:ui.topic,kind:ui.kind,format:ui.format,sort:ui.sort,chips:ui.chips});
+
+/* ───── даты и подготовка данных ───── */
+const day0 = d => { const x = new Date(d); x.setHours(0,0,0,0); return x; };
+const TODAY = day0(new Date());
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const pd = s => s ? new Date(s + "T00:00:00") : null;
+const diff = d => Math.round((d - TODAY) / 864e5);
+const plural = (n, a, b, c) => { n = Math.abs(n) % 100; const m = n % 10; if (n > 10 && n < 20) return c; if (m > 1 && m < 5) return b; return m === 1 ? a : c; };
+const fmtD = s => { const d = pd(s); return d ? `${d.getDate()} ${MONTHS_G[d.getMonth()]}` : ""; };
+const fmtDY = s => { const d = pd(s); return d ? `${d.getDate()} ${MONTHS_G[d.getMonth()]} ${d.getFullYear()}` : ""; };
+const cdText = n => n < 0 ? `прошёл ${-n} ${plural(-n,"день","дня","дней")} назад` : n === 0 ? "сегодня" : n === 1 ? "завтра" : `через ${n} ${plural(n,"день","дня","дней")}`;
+const cdShort = n => n < 0 ? "прошёл" : n === 0 ? "сегодня" : n === 1 ? "завтра" : `${n} ${plural(n,"день","дня","дней")}`;
+const latestAdded = DATA.events.reduce((m, e) => e.added && e.added > m ? e.added : m, "");
+
+const EV = DATA.events.map(e => {
+  const dl = pd(e.deadline), st = pd(e.start), en = pd(e.end || e.start);
+  const left = dl ? diff(dl) : null;
+  const o = Object.assign({}, e, {dl, st, en, left,
+    open: left != null && left >= 0,
+    upcoming: (en && diff(en) >= 0) || (left != null && left >= 0),
+    fit: e.eligibility === "yes" || e.eligibility === "cond" || /студент|бакалавр/i.test(e.eligText || ""),
+    isNew: !!e.added && e.added === latestAdded && !!latestAdded});
+  o.hay = [e.title, e.org, e.city, e.level, L.topic[e.topics[0]], e.note].join(" ").toLowerCase();
+  return o;
+});
+const byId = id => EV.find(e => e.id === id);
+
+/* ───── подбор по теме (локально, без отправки данных) ───── */
+const STOP = new Set("анализ влияние развитие роль проблемы современные условиях россии российской исследование оценка особенности системы вопросы подходы".split(" "));
+let matches = {};
+function computeMatches() {
+  matches = {};
+  const words = ((profile.topic || "").toLowerCase().match(/[а-яёa-z]{4,}/g) || []).filter(w => !STOP.has(w));
+  const stems = [...new Set(words.map(w => w.slice(0, Math.max(4, w.length - 2))))];
+  if (!stems.length) return;
+  EV.forEach(x => {
+    const hit = stems.filter(s => x.hay.includes(s));
+    if (hit.length >= Math.min(2, stems.length)) {
+      let score = 45 + hit.length * 14;
+      if (x.fit) score += 6; if (x.open) score += 5; if (x.fee === "free") score += 3;
+      matches[x.id] = {score: Math.min(97, score), why: "Совпадают слова: " + hit.slice(0, 4).map(s => s + "…").join(", ")};
+    }
+  });
+}
+
+/* ───── фильтры ───── */
+const CHIPS = [["fit","Подходят бакалаврам"],["free","Бесплатно"],["remote","Без поездки"],["award","Диплом / сертификат"],["fa","Финуниверситет"],["isNew","Новые"],["verified","Проверено"]];
+function passChip(x, k) {
+  switch (k) {
+    case "fit": return x.fit;
+    case "free": return x.fee === "free";
+    case "remote": return x.format === "remote" || x.format === "hybrid";
+    case "award": return x.award !== "unk";
+    case "fa": return x.flags.includes("fa") || /финансов(ый|ого) университет/i.test(x.org);
+    case "isNew": return x.isNew;
+    case "verified": return x.verified === true;
+  }
+  return true;
+}
+function filtered(opts = {}) {
+  const scope = opts.scope ?? ui.scope;
+  let a = EV.filter(x => {
+    if (scope === "open" && !x.open) return false;
+    if (scope === "upcoming" && !x.upcoming) return false;
+    if (scope === "past" && x.upcoming) return false;
+    if (ui.topic && !x.topics.includes(ui.topic)) return false;
+    if (ui.kind && x.kind !== ui.kind) return false;
+    if (ui.format === "nogo" && !(x.format === "remote" || x.format === "hybrid")) return false;
+    if (ui.format && ui.format !== "nogo" && x.format !== ui.format) return false;
+    for (const k of Object.keys(ui.chips)) if (ui.chips[k] && !passChip(x, k)) return false;
+    return true;
+  });
+  const key = ui.sort === "start" ? x => (x.start || x.deadline || "9999") : x => (x.deadline || "9999");
+  a.sort((p, q) => key(p).localeCompare(key(q)) || p.title.localeCompare(q.title, "ru"));
+  if (scope === "past") a.reverse();
+  return a;
+}
+
+/* ───── разметка карточек ───── */
+function facts(x) {
+  const f = [];
+  const F = (c, i, t) => f.push(`<span class="fact ${c}">${i}${esc(t)}</span>`);
+  if (x.format === "remote") F("good", I.globe, "Только онлайн"); else if (x.format === "hybrid") F("good", I.globe, "Можно онлайн");
+  else if (x.format === "absent") F("", I.pin, "Очно или заочно"); else if (x.format === "offline") F("", I.pin, "Очно");
+  if (x.fee === "free") F("good", I.coin, "Бесплатно"); else if (x.fee === "talk") F("hold", I.coin, "Статья платно");
+  if (x.award !== "unk") F("good", I.award, L.aw[x.award]);
+  if (x.eligibility === "cond") F("hold", I.cap, "С научруком"); else if (x.eligibility === "check" && !x.fit) F("bad", I.cap, "Бакалавров уточнить");
+  return f.join("");
+}
+function dateBlock(x) {
+  if (!x.dl) return `<div class="dt none"><div class="d">—</div><div class="m">дата</div><div class="l">не указана</div></div>`;
+  const cls = x.left < 0 ? "" : x.left <= 3 && !x.deadlineApprox ? "soon" : x.left <= 10 ? "warn" : "";
+  return `<div class="dt ${cls}"><div class="d">${x.dl.getDate()}</div><div class="m">${MSHORT[x.dl.getMonth()]}</div><div class="l">${x.deadlineApprox ? "дата проведения" : cdShort(x.left)}</div></div>`;
+}
+function row(x) {
+  const m = matches[x.id], st = tracker[x.id];
+  return `<article class="row${x.open ? "" : " past"}" data-open="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.title)}">
+    ${dateBlock(x)}
+    <div style="min-width:0"><h3 class="t">${x.isNew ? '<span class="tag new">новое</span>' : ""}${x.kind !== "conf" ? `<span class="tag">${L.kind[x.kind]}</span>` : ""}${esc(x.title)}${m ? `<span class="match" title="${esc(m.why)}">★ ${m.score}%</span>` : ""}</h3>
+      <div class="o">${esc([x.org, x.city].filter(Boolean).join(" · ") || "Организатор уточняется")}${x.whenLabel && x.start ? ` · проходит ${esc(x.whenLabel)}` : ""}</div>
+      <div class="facts">${facts(x)}</div></div>
+    <div class="row-r">${st ? `<span class="st-pill">${L.status[st]}</span>` : "<span></span>"}
+      <button class="mark" data-mark="${esc(x.id)}" aria-pressed="${!!st}" aria-label="${st ? "Убрать из трекера" : "Добавить в трекер"}" title="${st ? "В трекере" : "В трекер"}">${I.bm}</button></div>
+  </article>`;
+}
+
+/* ───── представления ───── */
+const view = $("view");
+function renderFeed() {
+  const open = EV.filter(x => x.open), hot = open.filter(x => x.left <= 7 && !x.deadlineApprox).sort((a, b) => a.left - b.left);
+  const list = filtered();
+  const groups = [];
+  list.forEach(x => {
+    const ref = ui.sort === "start" ? (x.st || x.dl) : x.dl;
+    const key = ref ? `${ref.getFullYear()}-${String(ref.getMonth()).padStart(2,"0")}` : "none";
+    let g = groups[groups.length - 1];
+    if (!g || g.key !== key) { g = {key, ref, items: []}; groups.push(g); }
+    g.items.push(x);
+  });
+  const mineCount = Object.keys(tracker).length;
+  const matchCount = Object.keys(matches).filter(id => byId(id)?.open).length;
+  view.innerHTML = `
+  <div class="head-row"><div><div class="eyebrow">Зима–весна 2026/27</div><h1 class="h1">Куда подать доклад</h1>
+    <p class="lead">Единый календарь из двух источников: дедлайны, даты проведения, условия для бакалавров и статус проверки.</p></div></div>
+  <div class="stats">
+    <div class="card stat gold"><b>${open.length}</b><span>открыт приём заявок</span></div>
+    <div class="card stat"><b>${hot.length}</b><span>горят в ближайшие 7 дней</span></div>
+    <div class="card stat"><b>${matchCount || "—"}</b><span>${matchCount ? "подходят моей теме" : "<a href='#/me'>задайте тему</a> для подбора"}</span></div>
+    <div class="card stat"><b>${mineCount}</b><span>в моём трекере</span></div>
+  </div>
+  ${hot.length && ui.scope === "open" ? `<section class="hot" aria-label="Горящие дедлайны"><div class="hot-h"><span class="dot"></span>Горят — успейте подать</div>
+    <div class="hot-grid">${hot.slice(0, 4).map(x => `<button class="hot-card${x.left <= 2 ? " u1" : ""}" data-open="${esc(x.id)}"><span class="cd${x.left > 2 ? " s" : ""}">${cdText(x.left)} · ${fmtD(x.deadline)}</span><h3>${esc(x.title)}</h3><small>${esc(x.org || x.city)}</small></button>`).join("")}</div></section>` : ""}
+  <div class="bar">
+    <div class="bar-row"><div class="seg" role="group" aria-label="Что показывать">
+      ${[["open","Приём открыт"],["upcoming","Предстоящие"],["past","Архив"],["all","Все"]].map(([v, l]) => `<button data-scope="${v}" aria-pressed="${ui.scope === v}">${l}</button>`).join("")}</div>
+      <span class="sp"></span>
+      <label class="sr" for="fSort">Сортировка</label>
+      <select class="sel" id="fSort"><option value="deadline"${ui.sort === "deadline" ? " selected" : ""}>По дедлайну</option><option value="start"${ui.sort === "start" ? " selected" : ""}>По дате проведения</option></select></div>
+    <div class="chips">${CHIPS.map(([k, l]) => `<button class="chip" data-chip="${k}" aria-pressed="${!!ui.chips[k]}">${l}</button>`).join("")}</div>
+    <div class="bar-row">
+      <select class="sel" id="fTopic" aria-label="Тема"><option value="">Все темы</option>${Object.entries(L.topic).map(([k, v]) => `<option value="${k}"${ui.topic === k ? " selected" : ""}>${v}</option>`).join("")}</select>
+      <select class="sel" id="fKind" aria-label="Вид"><option value="">Любой вид</option>${Object.entries(L.kind).map(([k, v]) => `<option value="${k}"${ui.kind === k ? " selected" : ""}>${v}</option>`).join("")}</select>
+      <select class="sel" id="fFmt" aria-label="Формат"><option value="">Любой формат</option><option value="nogo"${ui.format === "nogo" ? " selected" : ""}>Без поездки</option><option value="offline"${ui.format === "offline" ? " selected" : ""}>Только очно</option></select>
+      <button class="btn sm" id="reset">Сбросить</button><span class="sp"></span><span class="count">Показано ${list.length} из ${EV.length}</span></div>
+  </div>
+  ${list.length ? groups.map(g => `<div class="month"><h2>${g.ref ? MONTHS[g.ref.getMonth()] + " " + g.ref.getFullYear() : "Без даты"}</h2><span>${g.items.length} ${plural(g.items.length, "событие", "события", "событий")}</span></div><div class="list">${g.items.map(row).join("")}</div>`).join("")
+    : `<div class="empty"><b>Ничего не найдено</b>Попробуйте снять фильтры или выбрать «Все».<br><br><button class="btn pri" id="reset2">Сбросить фильтры</button></div>`}`;
+}
+
+let calM = {y: TODAY.getFullYear(), m: TODAY.getMonth()}, calMode = "all", calSel = iso(TODAY);
+function renderCalendar() {
+  const list = filtered({scope: "all"});
+  const first = new Date(calM.y, calM.m, 1), start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
+  const cells = [];
+  const dls = {}, runs = {};
+  list.forEach(x => {
+    if (x.deadline && !x.deadlineApprox) (dls[x.deadline] = dls[x.deadline] || []).push(x);
+    if (x.st && x.en) for (let d = new Date(x.st); d <= x.en && (x.en - x.st) <= 6 * 864e5; d.setDate(d.getDate() + 1)) (runs[iso(d)] = runs[iso(d)] || []).push(x);
+  });
+  const show = k => calMode === "all" || calMode === k;
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const k = iso(d), D = show("dl") ? dls[k] || [] : [], R = show("ev") ? runs[k] || [] : [];
+    const heat = Math.min(3, D.length);
+    const pills = [...D.slice(0, 2).map(x => `<span class="pill dl">⏰ ${esc(x.title)}</span>`), ...R.slice(0, Math.max(0, 3 - Math.min(2, D.length))).map(x => `<span class="pill ev">${esc(x.title)}</span>`)];
+    const total = D.length + R.length, shown = pills.length;
+    cells.push(`<button class="day${d.getMonth() !== calM.m ? " out" : ""}${[0, 6].includes(d.getDay()) ? " we" : ""}${k === iso(TODAY) ? " today" : ""}${k === calSel ? " sel" : ""}${heat ? " h" + heat + "c" : ""}" data-day="${k}" aria-label="${d.getDate()} ${MONTHS_G[d.getMonth()]}: дедлайнов ${D.length}, событий ${R.length}">
+      <span class="num">${d.getDate()}</span>${pills.join("")}${total > shown ? `<span class="pill more">+${total - shown}</span>` : ""}
+      <span class="dots">${D.slice(0, 3).map(() => '<i class="g"></i>').join("")}${R.slice(0, 3).map(() => "<i></i>").join("")}</span></button>`);
+  }
+  const sd = pd(calSel), SD = show("dl") ? dls[calSel] || [] : [], SR = show("ev") ? runs[calSel] || [] : [];
+  view.innerHTML = `
+  <div class="head-row"><div><div class="eyebrow">Календарь</div><h1 class="h1">Дедлайны и события</h1></div>
+    <div class="seg" role="group" aria-label="Режим">${[["all","Всё"],["dl","Дедлайны"],["ev","Проведение"]].map(([v, l]) => `<button data-cmode="${v}" aria-pressed="${calMode === v}">${l}</button>`).join("")}</div></div>
+  <div class="cal-wrap"><div class="card cal">
+    <div class="cal-h"><button class="btn icon" data-cnav="-1" aria-label="Предыдущий месяц">${I.left}</button><h2>${MONTHS[calM.m]} ${calM.y}</h2><button class="btn icon" data-cnav="1" aria-label="Следующий месяц">${I.right}</button><button class="btn sm" data-cnav="0">Сегодня</button></div>
+    <div class="cal-grid">${["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(w => `<div class="wd">${w}</div>`).join("")}${cells.join("")}</div>
+    <div class="legend"><span><i style="background:var(--gold)"></i>Дедлайн подачи</span><span><i style="background:var(--ink-700)"></i>Проведение</span><span>Золотой фон — день с несколькими дедлайнами</span></div></div>
+    <aside class="card dayp" aria-live="polite"><h3>${sd.getDate()} ${MONTHS_G[sd.getMonth()]}</h3><div class="sub">${SD.length} ${plural(SD.length, "дедлайн", "дедлайна", "дедлайнов")} · ${SR.length} ${plural(SR.length, "событие", "события", "событий")}</div>
+      ${SD.map(x => mini(x, "dl", "Дедлайн")).join("")}${SR.map(x => mini(x, "ev", "Проходит")).join("")}
+      ${!SD.length && !SR.length ? '<div class="hint">В этот день ничего нет. Выберите день с золотой отметкой.</div>' : ""}</aside></div>`;
+}
+const mini = (x, k, label) => `<button class="mini" data-open="${esc(x.id)}"><span class="k ${k}">${label}</span><b>${esc(x.title)}</b><small>${esc(x.org || x.city || "")}</small></button>`;
+
+function renderMe() {
+  const rank = Object.entries(matches).map(([id, m]) => ({x: byId(id), m})).filter(r => r.x).sort((a, b) => (b.x.open - a.x.open) || (b.m.score - a.m.score));
+  const openRank = rank.filter(r => r.x.open);
+  view.innerHTML = `
+  <div class="head-row"><div><div class="eyebrow">Персональный подбор</div><h1 class="h1">Под мою тему</h1><p class="lead">Опишите тему работы — покажем конференции с совпадениями. Всё считается в браузере, данные никуда не уходят.</p></div></div>
+  <div class="two"><form class="card form" id="profForm">
+    <label class="fld">Тема работы<textarea name="topic" placeholder="Например: цифровизация платёжных систем и риски кибермошенничества">${esc(profile.topic)}</textarea></label>
+    <label class="fld">ФИО<input name="name" value="${esc(profile.name)}" autocomplete="name" placeholder="Иванов Иван Иванович"></label>
+    <label class="fld">Вуз<input name="uni" value="${esc(profile.uni)}" placeholder="Финансовый университет"></label>
+    <div style="display:grid;grid-template-columns:90px 1fr;gap:10px"><label class="fld">Курс<select name="course">${[1,2,3,4,5,6].map(c => `<option${String(c) === String(profile.course) ? " selected" : ""}>${c}</option>`).join("")}</select></label>
+      <label class="fld">Научный руководитель<input name="advisor" value="${esc(profile.advisor)}" placeholder="к.э.н., доц. Петров П. П."></label></div>
+    <button class="btn pri" type="submit">Подобрать</button><div class="hint">ФИО, вуз и руководитель подставляются в черновик заявки.</div></form>
+  <div>${!profile.topic ? `<div class="card empty"><b>Пока тема не задана</b>Заполните форму слева — появится рейтинг совпадений.</div>`
+    : !rank.length ? `<div class="card empty"><b>Совпадений нет</b>Попробуйте больше ключевых слов: объект, метод, отрасль.</div>`
+    : `<div class="count" style="margin-bottom:10px">Нашлось ${rank.length}, из них с открытым приёмом — ${openRank.length}</div><div class="list">${rank.slice(0, 40).map(r => row(r.x)).join("")}</div>`}</div></div>`;
+}
+
+const COLS = ["want", "prep", "sent", "done"];
+function renderTracker() {
+  const ids = Object.keys(tracker).filter(id => byId(id));
+  const by = s => ids.map(byId).filter(x => tracker[x.id] === s).sort((a, b) => (a.deadline || "9").localeCompare(b.deadline || "9"));
+  view.innerHTML = `<div class="head-row"><div><div class="eyebrow">Мои заявки</div><h1 class="h1">Трекер</h1><p class="lead">Перетаскивайте карточки между колонками. На телефоне — меняйте статус в карточке мероприятия.</p></div>
+    <div class="count">${ids.length} в работе</div></div>
+    ${ids.length ? "" : `<div class="card empty" style="margin-bottom:16px"><b>Трекер пуст</b>Нажмите на закладку у любой конференции в <a href="#/feed">ленте</a>.</div>`}
+    <div class="board">${COLS.map(s => `<section class="col" data-col="${s}"><h3>${L.status[s]}<em>${by(s).length}</em></h3>
+      ${by(s).map(x => `<button class="kc" draggable="true" data-open="${esc(x.id)}" data-drag="${esc(x.id)}"><b>${esc(x.title)}</b><small><span class="cd${x.open && x.left <= 3 ? " s" : ""}">${x.dl ? (x.open ? "до " + fmtD(x.deadline) + " · " + cdShort(x.left) : "приём закрыт") : "без даты"}</span><br>${esc(x.org || x.city || "")}</small></button>`).join("")}</section>`).join("")}</div>`;
+}
+
+function renderPortfolio() {
+  const done = Object.keys(tracker).filter(id => tracker[id] === "done" && byId(id)).map(byId);
+  const items = [...done.map(x => ({id: x.id, title: x.title, org: x.org, date: x.deadline, r: results[x.id] || {}, own: false})),
+    ...custom.map(c => ({id: c.id, title: c.title, org: c.org, date: c.date, r: c, own: true}))];
+  const dipl = items.filter(i => /Диплом|Лауреат|Победитель/.test(i.r.res || "")).length, pubs = items.filter(i => i.r.pub).length;
+  view.innerHTML = `<div class="head-row"><div><div class="eyebrow">Научные достижения</div><h1 class="h1">Портфолио</h1><p class="lead">Сюда попадают мероприятия со статусом «Выступил» и ваши собственные записи.</p></div>
+    <button class="btn pri" id="addCustom">+ Добавить участие</button></div>
+  <div class="pf-stats"><div class="card stat gold"><b>${items.length}</b><span>участий</span></div><div class="card stat"><b>${dipl}</b><span>дипломов и призов</span></div><div class="card stat"><b>${pubs}</b><span>публикаций</span></div><div class="card stat"><b>${Object.values(tracker).filter(v => v === "sent").length}</b><span>заявок ждут ответа</span></div></div>
+  ${items.length ? items.map(i => `<div class="card pf-item" data-pf="${esc(i.id)}"><div><b>${esc(i.title)}</b><div class="o">${esc(i.org || "")}${i.date ? " · " + fmtDY(i.date) : ""}</div></div>
+    <div class="rw"><select data-pfres aria-label="Результат"><option value="">Результат…</option>${RESULTS.map(r => `<option${i.r.res === r ? " selected" : ""}>${r}</option>`).join("")}</select>
+    <input data-pftalk placeholder="Тема доклада" value="${esc(i.r.talk || "")}"><input data-pfpub placeholder="Публикация (сборник, DOI)" value="${esc(i.r.pub || "")}">
+    ${i.own ? `<button class="btn sm" data-pfdel="${esc(i.id)}">Удалить</button>` : ""}</div></div>`).join("")
+    : `<div class="card empty"><b>Пока пусто</b>Отметьте мероприятие статусом «Выступил» или добавьте участие вручную.</div>`}`;
+}
+
+function render() {
+  const v = ui.view;
+  document.title = (VIEWS.find(x => x.id === v)?.name || "") + " · НСО Научный календарь";
+  ({feed: renderFeed, calendar: renderCalendar, me: renderMe, tracker: renderTracker, portfolio: renderPortfolio}[v] || renderFeed)();
+  renderChrome();
+}
+function renderChrome() {
+  const open = EV.filter(x => x.open), hot = open.filter(x => x.left <= 7 && !x.deadlineApprox).length;
+  const cnt = {feed: open.length, me: Object.keys(matches).length || "", tracker: Object.keys(tracker).length || "", portfolio: ""};
+  $("nav").innerHTML = VIEWS.map(v => `<a href="#/${v.id}" ${ui.view === v.id ? 'aria-current="page"' : ""}>${ic(v.icon)}${v.name}${cnt[v.id] ? `<span class="n${v.id === "feed" && hot ? " hot" : ""}">${cnt[v.id]}</span>` : ""}</a>`).join("");
+  $("tabbar").innerHTML = VIEWS.map(v => `<a href="#/${v.id}" ${ui.view === v.id ? 'aria-current="page"' : ""}>${ic(v.icon)}${v.name === "Под мою тему" ? "Мне" : v.name}</a>`).join("");
+  $("todayChip").innerHTML = `Сегодня <b>${TODAY.getDate()} ${MONTHS_G[TODAY.getMonth()]}</b>`;
+  const up = DATA.meta.updatedAt ? new Date(DATA.meta.updatedAt) : null;
+  $("sideCard").innerHTML = `<b>${EV.length} мероприятий</b><br>${open.length} с открытым приёмом.<br>Данные от ${up ? `${up.getDate()} ${MONTHS_G[up.getMonth()]} ${up.getFullYear()}` : "—"}. Сроки сверяйте по ссылке организатора.`;
+  const dark = document.documentElement.dataset.theme === "dark";
+  $("themeBtn").innerHTML = (dark ? I.sun : I.moon) + (dark ? "Светлая" : "Тёмная");
+}
+
+/* ───── карточка мероприятия ───── */
+let openId = null, lastFocus = null;
+function openDrawer(id) {
+  const x = byId(id); if (!x) return;
+  lastFocus = document.activeElement; openId = id;
+  const st = tracker[id] || "", m = matches[id], stp = steps[id] || {};
+  const urgent = x.open && x.left <= 3;
+  const trust = x.verified === true ? `<div class="trust ok">${I.check}<div>Проверено по первоисточнику${x.checkedAt ? " · " + fmtDY(x.checkedAt.slice(0, 10)) : ""}.</div></div>`
+    : x.verified === false ? `<div class="trust bad">${I.cap}<div><b>Не подтверждено организатором.</b> ${esc(x.check || "Условия и даты нужно уточнить.")}</div></div>`
+    : `<div class="trust">${I.link}<div>Данные взяты из информационного письма. Перед подачей сверьте сроки по ссылке.</div></div>`;
+  $("drawer").innerHTML = `
+  <div class="dr-head"><button class="dr-x" id="drX" aria-label="Закрыть">${I.x}</button>
+    <span class="tag">${L.kind[x.kind]}</span>${x.isNew ? '<span class="tag" style="background:#fff">новое</span>' : ""}
+    <h2 id="drTitle">${esc(x.title)}</h2><div class="o">${esc([x.org, x.city].filter(Boolean).join(" · ") || "Организатор уточняется")}</div></div>
+  <div class="dr-body">
+    ${x.dl ? `<div class="cd-big${urgent ? " soon" : x.open ? "" : " past"}"><b>${x.deadlineApprox ? "≈" : ""}${x.left >= 0 ? x.left : "✕"}</b><div><b style="font-size:15px">${x.open ? "до конца приёма " + cdShort(x.left) : "Приём закрыт"}</b><br>${x.deadlineApprox ? "Дедлайн не указан — ориентир: дата проведения " : "Дедлайн: "}${fmtDY(x.deadline)}</div></div>` : ""}
+    <div class="sec"><h4>Статус заявки</h4><div class="seg" role="group" aria-label="Статус">${[["", "Не слежу"], ...Object.entries(L.status)].map(([v, l]) => `<button data-set="${v}" aria-pressed="${st === v}">${l}</button>`).join("")}</div></div>
+    ${m ? `<div class="trust" style="background:var(--gold-100);color:var(--gold-600)">★<div><b>Совпадение с темой — ${m.score}%.</b> ${esc(m.why)}</div></div>` : ""}
+    <div class="kv">
+      <div><small>Проходит</small><span>${esc(x.whenLabel || (x.start ? fmtD(x.start) : "уточняется"))}</span></div>
+      <div><small>Формат</small><span>${L.fmt[x.format]}</span></div>
+      <div><small>Бакалавры</small><span>${L.el[x.eligibility]}</span></div>
+      <div><small>Оргвзнос</small><span>${L.fee[x.fee]}</span></div>
+      <div><small>Награда</small><span>${L.aw[x.award]}</span></div>
+      <div><small>Уровень</small><span>${esc(x.level || "—")}</span></div>
+      <div class="wide"><small>Тема</small><span>${x.topics.map(t => L.topic[t]).join(" · ")}</span></div>
+      ${x.theses ? `<div class="wide"><small>Тезисы / публикация</small><span>${esc(x.theses)}</span></div>` : ""}
+      ${x.eligText ? `<div class="wide"><small>Кто может участвовать</small><span>${esc(x.eligText)}</span></div>` : ""}
+    </div>
+    ${x.note ? `<p style="margin:0">${esc(x.note)}</p>` : ""}${trust}
+    <div class="sec"><h4>Чек-лист подачи</h4><ul class="steps">${STEPS.map(([k, l]) => `<li><label><input type="checkbox" data-step="${k}"${stp[k] ? " checked" : ""}><span>${l}</span></label></li>`).join("")}</ul></div>
+    <div class="sec"><h4>Заметки</h4><textarea class="notes" id="noteArea" placeholder="Контакты оргкомитета, ссылка на форму, идеи…">${esc(notes[id] || "")}</textarea></div>
+    <div class="sec"><h4>Черновик заявки</h4><pre class="draft" id="draftPre">${esc(draftText(x))}</pre><button class="btn sm" id="copyDraft">${I.copy}Копировать</button>${profile.name ? "" : ' <span class="hint">Заполните профиль в «Под мою тему» — подставлю ФИО и тему.</span>'}</div>
+    <div class="dr-foot">${x.url ? `<a class="btn pri" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${I.ext}Первоисточник</a>` : ""}
+      ${x.regUrl ? `<a class="btn" href="${esc(x.regUrl)}" target="_blank" rel="noopener noreferrer">Регистрация</a>` : ""}
+      ${x.dl && !x.deadlineApprox ? `<a class="btn" href="${gcal(x)}" target="_blank" rel="noopener noreferrer">${I.cal}В Google Календарь</a>` : ""}
+      ${x.dl ? `<button class="btn" id="dlIcs">${I.cal}.ics</button>` : ""}
+      <button class="btn" id="shareBtn">${I.link}Ссылка</button></div>
+  </div>`;
+  $("drawer").classList.add("on"); $("drawer").setAttribute("aria-hidden", "false"); $("scrim").classList.add("on");
+  document.body.style.overflow = "hidden";
+  if (location.hash !== "#/e/" + id) history.replaceState(null, "", "#/e/" + id);
+  setTimeout(() => $("drX")?.focus(), 30);
+}
+function closeDrawer() {
+  if (!openId) return;
+  openId = null;
+  $("drawer").classList.remove("on"); $("drawer").setAttribute("aria-hidden", "true"); $("scrim").classList.remove("on");
+  document.body.style.overflow = "";
+  history.replaceState(null, "", "#/" + ui.view);
+  lastFocus?.focus?.();
+}
+function draftText(x) {
+  const p = profile, who = p.name || "[ФИО]";
+  return `Уважаемый оргкомитет!
+
+Прошу принять заявку на участие в мероприятии «${x.title}»${x.start ? ` (${x.whenLabel || fmtD(x.start)})` : ""}.
+
+Автор: ${who}${p.uni ? `, ${p.uni}` : ""}, ${p.course} курс.
+Тема доклада: ${p.topic || "[тема доклада]"}.
+${p.advisor ? `Научный руководитель: ${p.advisor}.\n` : ""}Формат участия: ${x.format === "offline" ? "очно" : x.format === "remote" ? "онлайн" : "[очно / онлайн]"}.
+
+Тезисы / статья прилагаются. Согласен(на) на обработку персональных данных.
+С уважением, ${who}`;
+}
+const gcal = x => { const d1 = x.deadline.replace(/-/g, ""), n = new Date(x.dl); n.setDate(n.getDate() + 1);
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Дедлайн: " + x.title) + `&dates=${d1}/${iso(n).replace(/-/g, "")}` + "&details=" + encodeURIComponent((x.org || "") + "\n" + (x.url || "")); };
+
+/* ───── статусы ───── */
+function setStatus(id, s) {
+  if (s) tracker[id] = s; else delete tracker[id];
+  lsSet("tracker", tracker); computeMatches(); render();
+  if (openId === id) { const sc = $("drawer").querySelector(".dr-body").scrollTop; openDrawer(id); $("drawer").querySelector(".dr-body").scrollTop = sc; }
+}
+function toast(t) { const e = $("toast"); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => e.hidden = true, 2600); }
+const copy = async t => { try { await navigator.clipboard.writeText(t); toast("Скопировано"); } catch { toast("Не удалось скопировать"); } };
+
+/* ───── экспорт ───── */
+function download(name, mime, text, bom) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([bom ? "\ufeff" + text : text], {type: mime + ";charset=utf-8"}));
+  a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const icsEsc = s => String(s || "").replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/[,;]/g, m => "\\" + m);
+const fold = l => { const o = []; while (l.length > 73) { o.push(l.slice(0, 73)); l = " " + l.slice(73); } o.push(l); return o.join("\r\n"); };
+const nextDay = s => { const d = pd(s); d.setDate(d.getDate() + 1); return iso(d).replace(/-/g, ""); };
+function ics(list) {
+  const L2 = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NSO//Nauchny kalendar//RU", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Научный календарь", "X-WR-TIMEZONE:Europe/Moscow"];
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  list.forEach(x => {
+    if (x.deadline && !x.deadlineApprox) L2.push("BEGIN:VEVENT", `UID:dl-${x.id}@nso-calendar`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${x.deadline.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${nextDay(x.deadline)}`,
+      fold("SUMMARY:" + icsEsc("⏰ Дедлайн: " + x.title)), fold("DESCRIPTION:" + icsEsc([x.org, x.url].filter(Boolean).join("\n"))), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Дедлайн через 3 дня", "TRIGGER:-P3D", "END:VALARM", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Дедлайн завтра", "TRIGGER:-P1D", "END:VALARM", "END:VEVENT");
+    if (x.start) L2.push("BEGIN:VEVENT", `UID:ev-${x.id}@nso-calendar`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${x.start.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${nextDay(x.end || x.start)}`,
+      fold("SUMMARY:" + icsEsc(x.title)), fold("LOCATION:" + icsEsc(x.city)), fold("URL:" + (x.url || "")), "END:VEVENT");
+  });
+  L2.push("END:VCALENDAR"); return L2.join("\r\n");
+}
+function csv(list) {
+  const h = ["Название", "Вид", "Организатор", "Город", "Дедлайн", "Проходит", "Формат", "Бакалавры", "Оргвзнос", "Награда", "Статус", "Ссылка"];
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  return [h.map(q).join(";"), ...list.map(x => [x.title, L.kind[x.kind], x.org, x.city, x.deadline, x.whenLabel, L.fmt[x.format], L.el[x.eligibility], L.fee[x.fee], L.aw[x.award], L.status[tracker[x.id]] || "", x.url].map(q).join(";"))].join("\r\n");
+}
+const tracked = () => Object.keys(tracker).map(byId).filter(Boolean);
+function exportMenu() {
+  const m = $("exportMenu");
+  m.innerHTML = [["ics-mine", "Мой трекер → календарь (.ics)", `${tracked().length} событий, с напоминаниями за 3 дня и за день`], ["ics-open", "Все открытые дедлайны → .ics", "Для Google / Apple / Outlook"], ["csv", "Текущая выборка → Excel (.csv)", "То, что сейчас на экране в ленте"], ["json", "Резервная копия (.json)", "Трекер, заметки, портфолио, профиль"], ["import", "Восстановить из копии…", ""]]
+    .map(([k, a, b]) => `<button role="menuitem" data-exp="${k}"><div>${a}<small>${b}</small></div></button>`).join("");
+  m.hidden = !m.hidden;
+}
+function doExport(k) {
+  $("exportMenu").hidden = true;
+  if (k === "ics-mine") { const l = tracked(); if (!l.length) return toast("Трекер пуст — добавьте мероприятия"); download("nso-tracker.ics", "text/calendar", ics(l)); }
+  if (k === "ics-open") download("nso-open-deadlines.ics", "text/calendar", ics(EV.filter(x => x.open)));
+  if (k === "csv") download("nso-calendar.csv", "text/csv", csv(filtered()), true);
+  if (k === "json") download("nso-backup.json", "application/json", JSON.stringify({v: 1, tracker, notes, steps, results, custom, profile}, null, 1));
+  if (k === "import") { const f = document.createElement("input"); f.type = "file"; f.accept = ".json"; f.onchange = async () => { try { const d = JSON.parse(await f.files[0].text());
+      tracker = d.tracker || {}; notes = d.notes || {}; steps = d.steps || {}; results = d.results || {}; custom = d.custom || []; profile = Object.assign(profile, d.profile || {});
+      lsSet("tracker", tracker); lsSet("notes", notes); lsSet("steps", steps); lsSet("results", results); lsSet("custom", custom); lsSet("profile", profile); computeMatches(); render(); toast("Данные восстановлены"); } catch { toast("Файл не подошёл"); } }; f.click(); }
+}
+
+/* ───── палитра команд ───── */
+let pal = null;
+function openPalette() {
+  if (pal) return;
+  const cmds = [...VIEWS.map(v => ({g: "Перейти", t: v.name, run: () => go(v.id)})), {g: "Действия", t: "Сменить тему", run: toggleTheme}, {g: "Действия", t: "Показать только горящие (≤ 7 дней)", run: () => { ui.view = "feed"; ui.scope = "open"; ui.sort = "deadline"; go("feed"); }}];
+  pal = {sel: 0, items: []};
+  $("palHost").innerHTML = `<div class="pal" id="pal"><div class="pal-b" role="dialog" aria-label="Поиск"><input id="palIn" placeholder="Название, вуз, город или команда…" autocomplete="off"><ul id="palList" role="listbox"></ul></div></div>`;
+  const input = $("palIn");
+  const upd = () => {
+    const q = input.value.trim().toLowerCase();
+    const ev = (q ? EV.filter(x => q.split(/\s+/).every(w => x.hay.includes(w))) : EV.filter(x => x.open).sort((a, b) => a.left - b.left)).slice(0, 8);
+    const cm = cmds.filter(c => !q || c.t.toLowerCase().includes(q));
+    pal.items = [...ev.map(x => ({x})), ...cm]; pal.sel = Math.min(pal.sel, pal.items.length - 1);
+    let last = "";
+    $("palList").innerHTML = pal.items.map((it, i) => { const g = it.x ? (q ? "События" : "Ближайшие дедлайны") : it.g; const h = g !== last ? `<li class="grp" role="presentation">${g}</li>` : ""; last = g;
+      return h + (it.x ? `<li role="option" data-pi="${i}" aria-selected="${i === pal.sel}"><b>${esc(it.x.title)}</b><small>${it.x.open ? cdShort(it.x.left) : it.x.deadline ? "архив" : ""}</small></li>` : `<li role="option" data-pi="${i}" aria-selected="${i === pal.sel}"><b>${esc(it.t)}</b></li>`); }).join("") || '<li role="presentation" style="color:var(--muted)">Ничего не найдено</li>';
+    $("palList").querySelector('[aria-selected="true"]')?.scrollIntoView({block: "nearest"});
+  };
+  const pick = i => { const it = pal.items[i]; if (!it) return; closePalette(); it.x ? openDrawer(it.x.id) : it.run(); };
+  input.addEventListener("input", () => { pal.sel = 0; upd(); });
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown") { pal.sel = (pal.sel + 1) % pal.items.length; upd(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { pal.sel = (pal.sel - 1 + pal.items.length) % pal.items.length; upd(); e.preventDefault(); }
+    else if (e.key === "Enter") pick(pal.sel);
+  });
+  $("pal").addEventListener("mousedown", e => { const li = e.target.closest("[data-pi]"); if (li) { e.preventDefault(); pick(+li.dataset.pi); } else if (e.target.id === "pal") closePalette(); });
+  upd(); input.focus();
+}
+function closePalette() { pal = null; $("palHost").innerHTML = ""; }
+function toggleTheme() { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; lsSet("theme", t); try { localStorage.setItem("nsoc-theme", t); } catch {} renderChrome(); }
+
+/* ───── навигация ───── */
+function go(v) { ui.view = v; saveUI(); if (location.hash !== "#/" + v) history.pushState(null, "", "#/" + v); closeDrawerQuiet(); render(); window.scrollTo(0, 0); }
+function closeDrawerQuiet() { if (openId) { openId = null; $("drawer").classList.remove("on"); $("scrim").classList.remove("on"); document.body.style.overflow = ""; } }
+function route() {
+  const h = location.hash.replace(/^#\/?/, "");
+  const m = h.match(/^e\/(.+)$/);
+  if (m) { if (VIEWS.every(v => v.id !== ui.view)) ui.view = "feed"; render(); openDrawer(decodeURIComponent(m[1])); return; }
+  if (VIEWS.some(v => v.id === h)) { ui.view = h; }
+  closeDrawerQuiet(); render();
+}
+window.addEventListener("hashchange", route);
+
+/* ───── события ───── */
+document.addEventListener("click", e => {
+  const t = e.target;
+  const c = s => t.closest(s);
+  if (!c(".rel")) $("exportMenu").hidden = true;
+  let el;
+  if ((el = c("[data-mark]"))) { e.stopPropagation(); const id = el.dataset.mark; setStatus(id, tracker[id] ? "" : "want"); toast(tracker[id] ? "Добавлено в трекер" : "Убрано из трекера"); return; }
+  if ((el = c("[data-open]"))) { if (!c(".kc") || !draggedRecently()) openDrawer(el.dataset.open); return; }
+  if ((el = c("[data-scope]"))) { ui.scope = el.dataset.scope; saveUI(); render(); return; }
+  if ((el = c("[data-chip]"))) { ui.chips[el.dataset.chip] = !ui.chips[el.dataset.chip]; saveUI(); render(); return; }
+  if (c("#reset") || c("#reset2")) { ui.topic = ui.kind = ui.format = ""; ui.chips = {}; if (ui.scope === "past") ui.scope = "open"; saveUI(); render(); return; }
+  if ((el = c("[data-cmode]"))) { calMode = el.dataset.cmode; render(); return; }
+  if ((el = c("[data-cnav]"))) { const n = +el.dataset.cnav; if (!n) { calM = {y: TODAY.getFullYear(), m: TODAY.getMonth()}; calSel = iso(TODAY); } else { const d = new Date(calM.y, calM.m + n, 1); calM = {y: d.getFullYear(), m: d.getMonth()}; } render(); return; }
+  if ((el = c("[data-day]"))) { calSel = el.dataset.day; render(); if (innerWidth < 1100) document.querySelector(".dayp")?.scrollIntoView({behavior: "smooth", block: "nearest"}); return; }
+  if (c("#drX") || t.id === "scrim") return closeDrawer();
+  if ((el = c("[data-set]"))) return setStatus(openId, el.dataset.set);
+  if (c("#copyDraft")) return copy($("draftPre").textContent);
+  if (c("#shareBtn")) return copy(location.origin + location.pathname + "#/e/" + openId);
+  if (c("#dlIcs")) return download("nso-event.ics", "text/calendar", ics([byId(openId)]));
+  if (c("#searchBtn")) return openPalette();
+  if (c("#themeBtn")) return toggleTheme();
+  if (c("#helpBtn")) return toast("⌘K / Ctrl+K или / — поиск · Esc — закрыть · 1–5 — разделы");
+  if (c("#exportBtn")) return exportMenu();
+  if ((el = c("[data-exp]"))) return doExport(el.dataset.exp);
+  if (c("#addCustom")) { const title = prompt("Название конференции / конкурса"); if (!title) return; custom.push({id: "c" + Date.now(), title, org: prompt("Организатор (необязательно)") || "", date: iso(TODAY)}); lsSet("custom", custom); render(); return; }
+  if ((el = c("[data-pfdel]"))) { custom = custom.filter(x => x.id !== el.dataset.pfdel); lsSet("custom", custom); render(); return; }
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "fSort") { ui.sort = t.value; saveUI(); render(); }
+  else if (t.id === "fTopic") { ui.topic = t.value; saveUI(); render(); }
+  else if (t.id === "fKind") { ui.kind = t.value; saveUI(); render(); }
+  else if (t.id === "fFmt") { ui.format = t.value; saveUI(); render(); }
+  else if (t.dataset.step) { const s = steps[openId] = steps[openId] || {}; s[t.dataset.step] = t.checked; lsSet("steps", steps); }
+  else if (t.closest("[data-pf]")) pfSave(t);
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "noteArea") { notes[openId] = e.target.value; lsSet("notes", notes); }
+  else if (e.target.closest("[data-pf]") && e.target.tagName === "INPUT") pfSave(e.target);
+});
+function pfSave(t) {
+  const box = t.closest("[data-pf]"), id = box.dataset.pf;
+  const patch = {res: box.querySelector("[data-pfres]").value, talk: box.querySelector("[data-pftalk]").value, pub: box.querySelector("[data-pfpub]").value};
+  const c = custom.find(x => x.id === id);
+  if (c) { Object.assign(c, patch); lsSet("custom", custom); } else { results[id] = patch; lsSet("results", results); }
+}
+document.addEventListener("submit", e => {
+  if (e.target.id === "profForm") { e.preventDefault(); profile = Object.assign(profile, Object.fromEntries(new FormData(e.target))); lsSet("profile", profile); computeMatches(); render(); toast(Object.keys(matches).length ? `Найдено совпадений: ${Object.keys(matches).length}` : "Профиль сохранён"); }
+});
+document.addEventListener("keydown", e => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal ? closePalette() : openPalette(); return; }
+  if (e.key === "Escape") { if (pal) closePalette(); else if (openId) closeDrawer(); else $("exportMenu").hidden = true; return; }
+  if (e.key === "Enter" && document.activeElement?.classList.contains("row")) return openDrawer(document.activeElement.dataset.open);
+  if (typing || pal || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "/") { e.preventDefault(); openPalette(); }
+  else if (/^[1-5]$/.test(e.key)) go(VIEWS[+e.key - 1].id);
+  else if (openId && e.key === "ArrowRight" || openId && e.key === "ArrowLeft") {}
+});
+/* drag & drop трекера */
+let dragTs = 0; const draggedRecently = () => Date.now() - dragTs < 300;
+document.addEventListener("dragstart", e => { const k = e.target.closest?.("[data-drag]"); if (k) { e.dataTransfer.setData("text/plain", k.dataset.drag); k.classList.add("drag"); } });
+document.addEventListener("dragend", e => { dragTs = Date.now(); e.target.classList?.remove("drag"); document.querySelectorAll(".col.over").forEach(c => c.classList.remove("over")); });
+document.addEventListener("dragover", e => { const c = e.target.closest?.("[data-col]"); if (c) { e.preventDefault(); document.querySelectorAll(".col.over").forEach(x => x !== c && x.classList.remove("over")); c.classList.add("over"); } });
+document.addEventListener("drop", e => { const c = e.target.closest?.("[data-col]"); if (c) { e.preventDefault(); const id = e.dataTransfer.getData("text/plain"); if (id) { dragTs = Date.now(); setStatus(id, c.dataset.col); } } });
+
+/* ───── старт ───── */
+computeMatches();
+const h0 = location.hash.replace(/^#\/?/, "");
+if (!h0 && ui.view) history.replaceState(null, "", "#/" + ui.view);
+route();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http") && false) navigator.serviceWorker.register("sw.js");
+})();

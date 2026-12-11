@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>НСО · Научный календарь</title>
+<meta name="description" content="Научный календарь для студентов: конференции и конкурсы с дедлайнами, календарь, трекер заявок и портфолио.">
+<meta name="theme-color" content="#12104a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c9a24b'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='15' text-anchor='middle' fill='%2312104a'%3EН%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="src/styles.css">
+<script>try{var t=localStorage.getItem("nsoc-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="Навигация">
+    <div class="brand"><div class="logo">НСО</div><div><b>Научный календарь</b><span>конференции · конкурсы</span></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <div class="side-card" id="sideCard"></div>
+      <div class="side-row">
+        <button class="ghost" id="themeBtn" aria-label="Сменить тему"></button>
+        <button class="ghost" id="helpBtn" aria-label="Горячие клавиши">?&nbsp;Клавиши</button>
+      </div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <button class="search" id="searchBtn" aria-label="Поиск и команды"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Найти конференцию, вуз, город…</span><kbd>⌘K</kbd></button>
+      <div class="sp"></div>
+      <div class="today-chip" id="todayChip"></div>
+      <div class="rel"><button class="btn" id="exportBtn" aria-haspopup="menu"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>Экспорт</button><div class="menu" id="exportMenu" hidden role="menu"></div></div>
+    </header>
+    <main class="page" id="view" tabindex="-1"></main>
+  </div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Разделы"></nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle" aria-hidden="true"></aside>
+<div id="palHost"></div>
+<div class="toast" id="toast" hidden role="status"></div>
+<script src="data/events.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
