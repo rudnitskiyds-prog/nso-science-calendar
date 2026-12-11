@@ -502,7 +502,7 @@ document.addEventListener("click", e => {
   if (c("#dlIcs")) return download("nso-event.ics", "text/calendar", ics([byId(openId)]));
   if (c("#searchBtn")) return openPalette();
   if (c("#themeBtn")) return toggleTheme();
-  if (c("#helpBtn")) return toast("⌘K / Ctrl+K или / — поиск · Esc — закрыть · 1–5 — разделы");
+  if (c("#helpBtn")) return toast("⌘K / Ctrl+K или / — поиск · Esc — закрыть · 1–6 — разделы");
   if (c("#exportBtn")) return exportMenu();
   if ((el = c("[data-exp]"))) return doExport(el.dataset.exp);
   if (c("#addCustom")) { const title = prompt("Название конференции / конкурса"); if (!title) return; custom.push({id: "c" + Date.now(), title, org: prompt("Организатор (необязательно)") || "", date: iso(TODAY)}); lsSet("custom", custom); render(); return; }
