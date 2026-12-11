@@ -365,3 +365,18 @@ html,body{max-width:100%;overflow-x:clip}
 @media (max-width:480px){.brand b{font-size:14px}.brand .fu img{height:22px}}
 @media (min-width:861px){.side{gap:18px}.brand{gap:12px}.brand b{font-size:16px;letter-spacing:.02em}.brand span{font-size:10.5px}.brand .fu img{height:42px}.logo,.logo img{height:46px}.nav{gap:2px}.nav a{padding:8px 11px;font-size:14px}.side-foot{display:none}}
 @media (min-width:861px){.side-foot{display:block}}
+
+/* промо соцсетей */
+.promo{margin:40px clamp(16px,3vw,36px) 28px;padding:28px clamp(20px,3vw,36px);border:1px solid rgba(199,162,83,.55);border-radius:20px;background:#1B1E55;color:#fff;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.promo-t{flex:1 1 380px;min-width:0}
+.promo-k{font:600 12px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C7A253}
+.promo h2{font:600 clamp(22px,3vw,32px)/1.15 Oswald,sans-serif;margin:8px 0 8px;color:#fff;text-transform:none}
+.promo p{margin:0;color:rgba(255,255,255,.8);font-size:15px;max-width:60ch}
+.promo-l{display:flex;gap:12px;flex-wrap:wrap}
+.promo-b{display:flex;flex-direction:column;gap:2px;padding:14px 22px;border-radius:14px;background:#C7A253;color:#1B1E55;text-decoration:none;min-width:190px;transition:transform .15s}
+.promo-b:hover{transform:translateY(-2px)}
+.promo-b b{font:600 18px Oswald,sans-serif}
+.promo-b span{font-size:13px;opacity:.85}
+@media(max-width:860px){.promo{margin-bottom:90px}.promo-b{width:100%}}
+.promo .promo-b,.promo .promo-b b,.promo .promo-b span{color:#1B1E55!important;opacity:1}
+.promo .promo-b span{font-weight:500}
