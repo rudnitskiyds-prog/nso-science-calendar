@@ -2,7 +2,7 @@
 """Собирает кандидатов в мероприятия -> data/inbox.json (во «входящие», в календарь сами не попадают).
 Для каждого источника — свой адаптер (структурные данные надёжнее общего парсера ссылок).
 Запуск: python3 scripts/fetch_sources.py [id_источника ...]   (id — из data/sources.json)"""
-import json, re, sys, html, datetime, urllib.request
+import os, json, re, sys, html, datetime, urllib.request
 from html.parser import HTMLParser
 from urllib.parse import urljoin
 
@@ -90,7 +90,29 @@ def a_generic(src):
     p = _P(); p.feed(get(src["url"]))
     return [cand(src["id"], l, urljoin(src["url"], h)) for h, l in p.links if len(l) >= 25 and KW.search(l)]
 
+
+# ВК: посты собирает scripts/vk_collect.js (стена доступна только после выполнения JS) -> data/vk/<id>.json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from speak import can_speak_text
+def a_vk(src):
+    f = os.path.join("data", "vk", src["id"] + ".json")
+    if not os.path.exists(f): return []
+    out = []
+    for p in json.load(open(f, encoding="utf-8")):
+        t = p["text"]
+        if not can_speak_text(t): continue          # только где можно выступить
+        st, en = ru_dates(t)
+        dl = None
+        m = re.search(r"(?:регистраци\w*|заявк\w*|приём\w*|прием\w*|тезис\w*)[^.]{0,40}?до\s+(\d{1,2})\s+([а-я]+)(?:\s+(20\d\d))?", t, re.I)
+        if m and mon(m.group(2).lower()):
+            mo = mon(m.group(2).lower()); y = int(m.group(3) or TODAY.year)
+            dl = mk(m.group(1), mo, y)
+            if dl and dl < TODAY.isoformat() and not m.group(3) and mo <= 6: dl = mk(m.group(1), mo, y + 1)
+        title = re.split(r"[.!?]\s", t, 1)[0][:140]
+        out.append(cand(src["id"], title, p["url"], org=src["name"].replace(" — ВК", ""), start=st, end=en, deadline=dl))
+    return out
 ADAPTERS = {"hub": a_hub, "confhub": a_confhub, "sibupk": a_sibupk}
+ADAPTERS.update({k: a_vk for k in ["vk-finuniversity","vk-nso-ff","vk-sno-ranepa","vk-nsomeo","vk-molsoz","vk-sno-vshga","vk-nso-finuniversity","vk-sno-reu"]})
 def norm(s): return re.sub(r"[^а-яa-z0-9]", "", (s or "").lower())[:40]
 
 def main():
@@ -109,6 +131,7 @@ def main():
                 if dd < 0 or dd > 300: c["deadline"] = None
             alive = c["end"] or c["start"] or c["deadline"]
             if alive and alive < TODAY.isoformat() and not (c["deadline"] and c["deadline"] >= TODAY.isoformat()): continue
+            if not c["source"].startswith("vk-") and not can_speak_text(c["title"]) and not re.search(r"конференц|форум|чтени|симпозиум|круглый стол|секци", c["title"], re.I): continue
             k = norm(c["title"])
             if not k or k in known_t or c["url"] in known_u or k in seen: continue
             seen.add(k); inbox.append(c); n += 1

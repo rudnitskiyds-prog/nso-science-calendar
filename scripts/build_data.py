@@ -122,6 +122,9 @@ for e in out:
         chk = [s for s in sents if s.startswith("Проверка")]
         e["check"] = (chk[-1] if chk else sents[-1])[:400]
     e.setdefault("eligText", "")
+import sys, os; sys.path.insert(0, os.path.dirname(__file__))
+from speak import can_speak
+for e in out: e["speak"] = can_speak(e)
 meta = dict(updatedAt=B.get("updatedAt"), radarRun=A.get("meta", {}).get("lastRun"), total=len(out))
 doc = dict(meta=meta, events=out)
 json.dump(doc, open("data/events.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

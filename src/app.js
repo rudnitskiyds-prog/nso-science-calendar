@@ -71,7 +71,7 @@ const cdText = n => n < 0 ? `прошёл ${-n} ${plural(-n,"день","дня",
 const cdShort = n => n < 0 ? "прошёл" : n === 0 ? "сегодня" : n === 1 ? "завтра" : `${n} ${plural(n,"день","дня","дней")}`;
 const latestAdded = DATA.events.reduce((m, e) => e.added && e.added > m ? e.added : m, "");
 
-const EV = DATA.events.map(e => {
+const EV = DATA.events.filter(e => e.speak !== false).map(e => {
   const dl = pd(e.deadline), st = pd(e.start), en = pd(e.end || e.start);
   const left = dl ? diff(dl) : null;
   const o = Object.assign({}, e, {dl, st, en, left,
@@ -224,7 +224,7 @@ function renderFeed() {
   <section class="hero2">
     <div class="hero2-l"><div class="eyebrow">${TODAY.getDate()} ${MONTHS_G[TODAY.getMonth()]} · ${["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"][TODAY.getDay()]}</div>
       <h1 class="h1">Научный календарь</h1>
-      <p class="lead">Дедлайны и события в одном месте: найдите площадку, отметьте заявку и не пропустите срок.</p>
+      <p class="lead">Только площадки, где можно выступить с докладом: найдите свою, отметьте заявку и не пропустите срок.</p>
       <div class="hero2-k"><span><b>${open.length}</b> открыт приём</span><span><b>${Object.keys(tracker).length}</b> в заявках</span>${Object.keys(matches).length ? `<span><b>${Object.keys(matches).filter(id => byId(id)?.open).length}</b> под вашу тему</span>` : `<a href="#/me">подобрать под тему →</a>`}</div></div>
     ${next ? `<aside class="next" aria-label="Ближайший дедлайн"><div class="next-h">Ближайший дедлайн</div>${ringHTML(next, true)}
       <h2 class="next-t">${esc(next.title)}</h2><div class="o">${esc(next.org || next.city || "")}</div>

@@ -36,7 +36,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Условия и даты ещё не подтверждены на сайте организатора."
+   "check": "Условия и даты ещё не подтверждены на сайте организатора.",
+   "speak": true
   },
   {
    "id": "msu-institutional-anniversary-2026",
@@ -70,7 +71,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Форма регистрации связана с официального анонса; требуется учётная запись портала."
+   "check": "Форма регистрации связана с официального анонса; требуется учётная запись портала.",
+   "speak": true
   },
   {
    "id": "excel-2",
@@ -103,7 +105,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Проверка 30.10.2026: первичный анонс недоступен (тайм-аут, затем 403); условия не подтверждены."
+   "check": "Проверка 30.10.2026: первичный анонс недоступен (тайм-аут, затем 403); условия не подтверждены.",
+   "speak": true
   },
   {
    "id": "excel-9",
@@ -136,7 +139,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Условия и даты ещё не подтверждены на сайте организатора."
+   "check": "Условия и даты ещё не подтверждены на сайте организатора.",
+   "speak": false
   },
   {
    "id": "akademiya-finteha-hakaton-studencheskih-proektov",
@@ -170,7 +174,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": false
   },
   {
    "id": "excel-5",
@@ -203,7 +208,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Номинации: исследовательский проект и завершённая исследовательская работа."
+   "check": "Номинации: исследовательский проект и завершённая исследовательская работа.",
+   "speak": false
   },
   {
    "id": "ars-sacra-audit-konkurs-nauchnyh",
@@ -235,7 +241,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "excel-10",
@@ -269,7 +276,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Проверка 24.10.2026: на связанной организатором странице Confhub также открыта регистрация слушателей до 1 декабря 2026, 23:59."
+   "check": "Проверка 24.10.2026: на связанной организатором странице Confhub также открыта регистрация слушателей до 1 декабря 2026, 23:59.",
+   "speak": true
   },
   {
    "id": "obespechenie-ekonomicheskoy-bezopasnosti-v-uslov",
@@ -301,7 +309,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "aktualnye-problemy-upravleniya",
@@ -333,7 +342,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "iv-mezhdunarodnyy-studencheskiy-turnir-antikorru",
@@ -365,7 +375,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "aktualnye-problemy-prostranstvennogo-razvitiya",
@@ -397,7 +408,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "excel-8",
@@ -430,7 +442,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Запись архивная."
+   "check": "Запись архивная.",
+   "speak": false
   },
   {
    "id": "excel-7",
@@ -464,7 +477,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Продление не найдено; запись сохранена в архиве."
+   "check": "Продление не найдено; запись сохранена в архиве.",
+   "speak": false
   },
   {
    "id": "konkurs-nauchnyh-rabot-rossiyskaya-identichnost",
@@ -496,7 +510,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": false
   },
   {
    "id": "nauka-obedinyaet-narody",
@@ -528,7 +543,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "rossiyskoe-obschestvo-v-mezhstranovyh-i",
@@ -560,7 +576,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "sovremennye-voprosy-upravleniya-biznes-processam",
@@ -592,7 +609,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "sovremennye-problemy-upravleniya-issledovaniya-d",
@@ -624,7 +642,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "urbanologicheskaya-onlayn-konferenciya",
@@ -656,7 +675,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "forum-civilistov",
@@ -688,7 +708,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "gumanitarnoe-prostranstvo-baykalskogo-regiona-is",
@@ -720,7 +741,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "sudebnoe-pravoprimenenie-problemy-teorii-i",
@@ -752,7 +774,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ekonomika-i-upravlenie-v-rossiyskoy",
@@ -786,7 +809,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "geograficheskie-i-ekonomicheskie-issledovaniya-v",
@@ -818,7 +842,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "konkurenciya-i-monopoliya",
@@ -850,7 +875,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "mnogonacionalnaya-rossiya-vchera-segodnya-zavtra",
@@ -882,7 +908,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "tendencii-razvitiya-logistiki-i-upravleniya",
@@ -914,7 +941,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "teoretiko-pravovye-chteniya-im-n",
@@ -946,7 +974,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ai-v-kreativnyh-industriyah-drayvery",
@@ -978,7 +1007,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ekonomika-finansy-i-audit-problemy",
@@ -1010,7 +1040,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "iskusstvo-nauki-studencheskaya-gumanitarnaya-kon",
@@ -1042,7 +1073,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "menedzhment-v-sisteme-ekonomicheskoy-bezopasnost",
@@ -1074,7 +1106,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "nauka-dlya-gosudarstvennogo-upravleniya-v",
@@ -1106,7 +1139,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "nauchnye-issledovaniya-v-sfere-gumanitarnyh",
@@ -1138,7 +1172,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "strategii-razvitiya-obschestva-i-socialnaya-rabota",
@@ -1170,7 +1205,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "studencheskaya-nauka-2026-fokus-na",
@@ -1202,7 +1238,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ustoychivoe-upravlenie-proekty-lyudi-issledovani",
@@ -1234,7 +1271,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ekonomika-i-innovacii-studencheskaya-konferenciy",
@@ -1266,7 +1304,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "aktualnye-tendencii-razvitiya-ugolovnogo-processa",
@@ -1300,7 +1339,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "socialnyy-kapital-malogo-i-srednego",
@@ -1332,7 +1372,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "molodezh-i-obschestvo-teoreticheskie-modeli",
@@ -1364,7 +1405,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "proekty-ustoychivogo-razvitiya-novyh-territoriy",
@@ -1398,7 +1440,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "sovremennoe-publichnoe-pravo-vo-imya",
@@ -1430,7 +1473,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "icef-finance-conference-2026",
@@ -1463,7 +1507,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Форма заявки опубликована на сайте организатора."
+   "check": "Форма заявки опубликована на сайте организатора.",
+   "speak": true
   },
   {
    "id": "vi-sociodiskurs-kruglyy-stol",
@@ -1495,7 +1540,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "vii-mezhdunarodnyy-yuridicheskiy-kongress-studen",
@@ -1527,7 +1573,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "demograficheskiy-krizis-prichiny-posledstviya-i",
@@ -1559,7 +1606,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "zhenschina-i-mir-agentnost-i",
@@ -1591,7 +1639,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "k-100-letiyu-unidrua-pamyati",
@@ -1623,7 +1672,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "nauka-o-goszakupkah-vorkshop",
@@ -1655,7 +1705,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "federalizm-v-sovremennom-publichnom-prave",
@@ -1687,7 +1738,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "cennost-druzhby-v-istorii-rossiyskoy",
@@ -1719,7 +1771,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "cifrovaya-transformaciya-predprinimatelstva-v-ro",
@@ -1751,7 +1804,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ekonomika-menedzhment-servis-sovremennye-problem",
@@ -1783,7 +1837,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "xviii-kamskie-chteniya",
@@ -1815,7 +1870,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "agrofinteh-akselerator-rosselhozbanka-konkursnyy-o",
@@ -1847,7 +1903,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": false
   },
   {
    "id": "gumanitarnye-socialno-ekonomicheskie-i-politiko",
@@ -1879,7 +1936,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "istoricheskiy-opyt-i-perspektivy-vzaimodeystviya",
@@ -1911,7 +1969,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "konkurs-nauchnyh-esse-k-konferencii",
@@ -1945,7 +2004,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "mezhdisciplinarnost-v-kontekste-gumanitarnogo-i-so",
@@ -1977,7 +2037,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "nauka-i-tvorchestvo-vklad-molodezhi",
@@ -2009,7 +2070,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ranepa-safety-2026",
@@ -2044,7 +2106,8 @@
    "sources": [
     "radar"
    ],
-   "check": "6."
+   "check": "6.",
+   "speak": true
   },
   {
    "id": "rah-restoration-2026",
@@ -2077,7 +2140,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Темы: архитектурное наследие малых городов, реставрационное образование, методы и регулирование реставрации."
+   "check": "Темы: архитектурное наследие малых городов, реставрационное образование, методы и регулирование реставрации.",
+   "speak": true
   },
   {
    "id": "ekonomika-upravlenie-i-finansy-aktualnye",
@@ -2111,7 +2175,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "vektor-znaniy-ot-issledovaniya-k",
@@ -2143,7 +2208,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "finatlon-forum-2026",
@@ -2177,7 +2243,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Проверка сроков не считается завершённой, verified=false."
+   "check": "Проверка сроков не считается завершённой, verified=false.",
+   "speak": true
   },
   {
    "id": "bankovskaya-sistema-ustoychivost-i-perspektivy",
@@ -2209,7 +2276,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "solovova-language-conference-2026",
@@ -2242,7 +2310,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Страница МГИМО не отдала читаемый текст; сведения подтверждены на собственном сайте конференции, где опубликованы условия 2026 года."
+   "check": "Страница МГИМО не отдала читаемый текст; сведения подтверждены на собственном сайте конференции, где опубликованы условия 2026 года.",
+   "speak": true
   },
   {
    "id": "rol-yuridicheskoy-kliniki-v-sisteme",
@@ -2274,7 +2343,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "unecon-identity-2026",
@@ -2308,7 +2378,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Срок в поле дедлайна относится к докладчикам."
+   "check": "Срок в поле дедлайна относится к докладчикам.",
+   "speak": true
   },
   {
    "id": "socialnyy-inzhener-2026",
@@ -2340,7 +2411,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "statistika-proshlogo-nastoyaschego-i-buduschego",
@@ -2372,7 +2444,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "alt-statistics-2026",
@@ -2406,7 +2479,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Образец заявки в официальном письме; отдельной веб-формы нет."
+   "check": "Образец заявки в официальном письме; отдельной веб-формы нет.",
+   "speak": true
   },
   {
    "id": "ustoychivoe-razvitie-regionov-nizhnevartovsk",
@@ -2438,7 +2512,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "cifrovaya-transformaciya-shag-v-buduschee",
@@ -2470,7 +2545,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "inzhiniring-predpriyatiy-i-upravlenie-znaniyami",
@@ -2502,7 +2578,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "unecon-cdt-2026",
@@ -2537,7 +2614,8 @@
    "sources": [
     "radar"
    ],
-   "check": "На странице остаётся архивный блок статистики 2025 года, но дата текущей конференции прямо указана как 23–24 ноября 2026."
+   "check": "На странице остаётся архивный блок статистики 2025 года, но дата текущей конференции прямо указана как 23–24 ноября 2026.",
+   "speak": true
   },
   {
    "id": "mezhdunarodnyy-chempionat-po-socialnomu-proektir",
@@ -2569,7 +2647,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": false
   },
   {
    "id": "spbu-scientific-biography-2026",
@@ -2602,7 +2681,8 @@
    "sources": [
     "radar"
    ],
-   "check": "В официальной форме доступны варианты очно и онлайн; также заполняются тема и аннотация доклада."
+   "check": "В официальной форме доступны варианты очно и онлайн; также заполняются тема и аннотация доклада.",
+   "speak": true
   },
   {
    "id": "fenomen-specialnoy-voennoy-operacii-problemy",
@@ -2634,7 +2714,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ii-lubinskie-kriminalisticheskie-i-ugolovno",
@@ -2666,7 +2747,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "gumanitarnye-nauki-v-sovremennom-vuze",
@@ -2698,7 +2780,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ieran-eaeu-mongolia-2026",
@@ -2733,7 +2816,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Контакт: vvdorzhieva@inecon.ru."
+   "check": "Контакт: vvdorzhieva@inecon.ru.",
+   "speak": true
   },
   {
    "id": "innovacii-v-razvitii",
@@ -2765,7 +2849,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "konkurs-nauchnyh-rabot-nauchnyy-start",
@@ -2801,7 +2886,8 @@
     "radar"
    ],
    "eligText": "Не менее половины авторов — студенты, аспиранты или сотрудники ЭФ МГУ до 30 лет.",
-   "check": "Повторная проверка 16.10.2026: продление или изменение дедлайна не обнаружено; полную ВКР без переработки в статью не принимают."
+   "check": "Повторная проверка 16.10.2026: продление или изменение дедлайна не обнаружено; полную ВКР без переработки в статью не принимают.",
+   "speak": false
   },
   {
    "id": "kultura-i-obschestvo-novye-tendencii",
@@ -2835,7 +2921,8 @@
     "radar"
    ],
    "eligText": "Исследователи, практики, аспиранты и студенты; предусмотрена секция молодых учёных.",
-   "check": "Формы требуют JavaScript; условия подтверждены текстом анонса."
+   "check": "Формы требуют JavaScript; условия подтверждены текстом анонса.",
+   "speak": true
   },
   {
    "id": "mezhdunarodnaya-nauchnaya-konferenciya-rossiysko-a",
@@ -2867,7 +2954,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "nauka-bez-granic-edinstvo-v",
@@ -2899,7 +2987,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "spsc-national-security-2026",
@@ -2934,7 +3023,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Это не продление срока подачи доклада."
+   "check": "Это не продление срока подачи доклада.",
+   "speak": true
   },
   {
    "id": "regional-history-content-2026",
@@ -2967,7 +3057,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Финальная дата и формат мероприятия не указаны."
+   "check": "Финальная дата и формат мероприятия не указаны.",
+   "speak": false
   },
   {
    "id": "sovremennyy-menedzhment-upravlencheskie-kompeten",
@@ -3001,7 +3092,8 @@
     "radar"
    ],
    "eligText": "Учёные, преподаватели, аспиранты, магистранты, студенты вузов и практики управления.",
-   "check": "Ссылка на форму опубликована организатором, поля требуют JavaScript."
+   "check": "Ссылка на форму опубликована организатором, поля требуют JavaScript.",
+   "speak": true
   },
   {
    "id": "socialno-ekonomicheskoe-razvitie-promyshlennogo-",
@@ -3033,7 +3125,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "tradicii-i-novacii-v-sisteme",
@@ -3065,7 +3158,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "turizm-i-industriya-gostepriimstva-istoricheskiy",
@@ -3097,7 +3191,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ekonomicheskaya-prestupnost-i-sredstva-protivodeys",
@@ -3129,7 +3224,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "dinamika-transformacii-korporativnyh-modeley-dly",
@@ -3165,7 +3261,8 @@
     "radar"
    ],
    "eligText": "Докладчики проходят научный отбор; участие также доступно слушателям.",
-   "check": "Очно — Покровский бульвар, 11, либо онлайн."
+   "check": "Очно — Покровский бульвар, 11, либо онлайн.",
+   "speak": true
   },
   {
    "id": "problemy-i-perspektivy-protivodeystviya-korrupcii",
@@ -3197,7 +3294,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "sledstvennaya-deyatelnost-problemy-ih-reshenie",
@@ -3229,7 +3327,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "tehnologii-kak-faktor-transformacii-mezhdunarodn",
@@ -3261,7 +3360,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ekonomika-i-upravlenie-socialnyy-ekonomicheskiy-i",
@@ -3293,7 +3393,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "gorchakovskie-chteniya",
@@ -3325,7 +3426,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ranepa-gorchakov-2026",
@@ -3360,7 +3462,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Ссылка на форму размещена в официальном анонсе."
+   "check": "Ссылка на форму размещена в официальном анонсе.",
+   "speak": true
   },
   {
    "id": "mirovaya-ekonomika-vchera-segodnya-zavtra",
@@ -3394,7 +3497,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "informacionnye-tehnologii-v-ekonomike-i",
@@ -3426,7 +3530,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "konstitucionnye-prava-i-svobody-cheloveka-i-grazhd",
@@ -3458,7 +3563,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "nalogovaya-sistema-v-usloviyah-sovremennyh",
@@ -3492,7 +3598,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "unecon-entrepreneurship-2026",
@@ -3526,7 +3633,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Статьи проходят рецензирование, планируется сборник РИНЦ."
+   "check": "Статьи проходят рецензирование, планируется сборник РИНЦ.",
+   "speak": true
   },
   {
    "id": "problemnye-aspekty-civilisticheskoy-germenevtiki-k",
@@ -3558,7 +3666,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "problemy-i-perspektivy-socialno-ekonomicheskogo-ra",
@@ -3590,7 +3699,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "sovremennyy-menedzhment-i-upravlenie-tendencii-i-p",
@@ -3622,7 +3732,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ugolovnoe-sudoproizvodstvo-napravleniya-razvitiya",
@@ -3654,7 +3765,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "cifrovizaciya-obschestva-transformaciya-povsedne",
@@ -3688,7 +3800,8 @@
     "radar"
    ],
    "eligText": "Исследователи цифровых изменений общества; заявки проходят отбор.",
-   "check": "Повторно проверено 20.10.2026: срок подачи докладов 5 ноября подтверждён, продление не найдено."
+   "check": "Повторно проверено 20.10.2026: срок подачи докладов 5 ноября подтверждён, продление не найдено.",
+   "speak": true
   },
   {
    "id": "xxviii-baltiyskiy-kommunikacionnyy-forum-bafo",
@@ -3720,7 +3833,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "lichnost-i-obschestvo-v-usloviyah",
@@ -3752,7 +3866,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "molodezh-v-xxi-veke",
@@ -3784,7 +3899,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "pravo-buduschego-v-mezhdunarodnyy-forum",
@@ -3816,7 +3932,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "aktualnye-problemy-nauki-administrativnogo-prava",
@@ -3848,7 +3965,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "iea-young-anthropology-2026",
@@ -3883,7 +4001,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Адрес: Ленинский проспект, 32а, Москва."
+   "check": "Адрес: Ленинский проспект, 32а, Москва.",
+   "speak": true
   },
   {
    "id": "bolshaya-evraziya-nacionalnye-i-civilizacionnye",
@@ -3915,7 +4034,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "sudebnaya-sistema-rossii-na-sovremennom-etape-obsc",
@@ -3947,7 +4067,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ranepa-baskin-readings-2026",
@@ -3981,7 +4102,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Контакты: razuvaev-nv@ranepa.ru, khudosevich-mi@ranepa.ru."
+   "check": "Контакты: razuvaev-nv@ranepa.ru, khudosevich-mi@ranepa.ru.",
+   "speak": true
   },
   {
    "id": "aktualnye-problemy-i-perspektivy-razvitiya-gosudar",
@@ -4013,7 +4135,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "informacionno-psihologicheskaya-bezopasnost-v-so",
@@ -4045,7 +4168,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "istoriko-pravovoy-filosofskiy-i-sociokulturnyy",
@@ -4077,7 +4201,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "obespechenie-i-problemy-realizacii-konstitucionnyh",
@@ -4109,7 +4234,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ugolovnoe-sudoproizvodstvo-sovremennoe-sostoyanie",
@@ -4141,7 +4267,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "inarctic-2026-perspektivy-innovacii-i",
@@ -4173,7 +4300,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "mgimo-modern-economics-2026",
@@ -4207,7 +4335,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Контакт: t.bystrova@odin.mgimo.ru."
+   "check": "Контакт: t.bystrova@odin.mgimo.ru.",
+   "speak": true
   },
   {
    "id": "antikorrupcionnyy-forum",
@@ -4239,7 +4368,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "biznes-inzhiniring-slozhnyh-sistem-modeli",
@@ -4273,7 +4403,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ispolzovanie-tehnologiy-iskusstvennogo-intellekta",
@@ -4305,7 +4436,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "mir-bez-granic",
@@ -4337,7 +4469,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "nauka-i-tehnologii",
@@ -4369,7 +4502,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "nevolinskie-chteniya-2026",
@@ -4401,7 +4535,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ya-professional-x-sezon-ekonomika",
@@ -4435,7 +4570,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": false
   },
   {
    "id": "sovremennye-vyzovy-i-ugrozy-nacionalnoy",
@@ -4467,7 +4603,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "tendencii-razvitiya-logistiki-i-predprinimatelst",
@@ -4499,7 +4636,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "upravlenie-informaciey-i-dokumentaciey-v-cifrovoy",
@@ -4533,7 +4671,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "upravlenie-riskami-novye-vyzovy-problemy-i-resheni",
@@ -4565,7 +4704,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ekonomika-politika-pravo-aktualnye-voprosy-tendenc",
@@ -4597,7 +4737,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "novelly-prava-obrazovaniya-ekonomiki-i-upravleniya",
@@ -4629,7 +4770,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ekspertno-kriminalisticheskoe-obespechenie-raskryt",
@@ -4661,7 +4803,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "processualnye-osobennosti-rassmotreniya-korporativ",
@@ -4693,7 +4836,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "aktualnye-problemy-mirovoy-ekonomiki-i",
@@ -4725,7 +4869,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "vserossiyskiy-konkurs-studencheskih-nauchnyh-rab",
@@ -4759,7 +4904,8 @@
     "radar"
    ],
    "eligText": "Студенты бакалавриата, специалитета и магистратуры, аспиранты и соискатели; отдельные номинации по уровню подготовки.",
-   "check": "Контакт kovalenko-vd@ranepa.ru."
+   "check": "Контакт kovalenko-vd@ranepa.ru.",
+   "speak": false
   },
   {
    "id": "gastevskie-chteniya",
@@ -4791,7 +4937,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "vk-case-champ-2026",
@@ -4825,7 +4972,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": false
   },
   {
    "id": "na-perekrestkah-smyslov-yazyk-kultura",
@@ -4857,7 +5005,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "problemy-formirovaniya-pravovogo-socialnogo-gosuda",
@@ -4889,7 +5038,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "rossiyskaya-yuridicheskaya-olimpiada",
@@ -4921,7 +5071,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": false
   },
   {
    "id": "ekonomicheskaya-bezopasnost-finansovye-pravovye-i",
@@ -4953,7 +5104,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "spbu-historical-forum-2027",
@@ -4988,7 +5140,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Контакт: histforum@spbu.ru."
+   "check": "Контакт: histforum@spbu.ru.",
+   "speak": true
   },
   {
    "id": "xii-uralskiy-forum-konstitucionalistov",
@@ -5020,7 +5173,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "strategy-innovation-2026",
@@ -5055,7 +5209,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Форма подачи опубликована организатором; формат финального мероприятия не установлен."
+   "check": "Форма подачи опубликована организатором; формат финального мероприятия не установлен.",
+   "speak": false
   },
   {
    "id": "molodezhnaya-platforma-donbassa-iii-studencheskaya",
@@ -5089,7 +5244,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "msu-philosophy-economics-2026",
@@ -5123,7 +5279,8 @@
    "sources": [
     "radar"
    ],
-   "check": "В календарной шапке анонса стоит 15 ноября, но текст прямо указывает проведение 10 декабря 2026: дата шапки соответствует дедлайну, не дате конференции."
+   "check": "В календарной шапке анонса стоит 15 ноября, но текст прямо указывает проведение 10 декабря 2026: дата шапки соответствует дедлайну, не дате конференции.",
+   "speak": true
   },
   {
    "id": "socialnye-i-gumanitarnye-nauki-v-sovremennom-tranz",
@@ -5155,7 +5312,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "transformaciya-sovremennyh-media-v-epohu",
@@ -5187,7 +5345,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "upravlenie-chelovecheskimi-resursami-i-finansami-s",
@@ -5219,7 +5378,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "finansovaya-kultura-ot-osoznannoy-gramotnosti-k-be",
@@ -5251,7 +5411,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ekonomika-i-marketing-v-xxi",
@@ -5285,7 +5446,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "hse-business-psychology-2026",
@@ -5319,7 +5481,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Контакт: opatosha@hse.ru."
+   "check": "Контакт: opatosha@hse.ru.",
+   "speak": true
   },
   {
    "id": "child-rights-ranepa-2026",
@@ -5353,7 +5516,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Дата финала отдельно не опубликована; приём через интернет не означает онлайн-мероприятие."
+   "check": "Дата финала отдельно не опубликована; приём через интернет не означает онлайн-мероприятие.",
+   "speak": true
   },
   {
    "id": "nauka-i-praktika-2026",
@@ -5385,7 +5549,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "nauka-obrazovanie-kultura-aktualnye-problemy",
@@ -5417,7 +5582,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "nauchnye-chteniya-pamyati-professora-yu-m-yasinsko",
@@ -5449,7 +5615,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "prostranstvo-sovremennogo-regiona",
@@ -5481,7 +5648,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "usue-global",
@@ -5514,7 +5682,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Подача по email из положения."
+   "check": "Подача по email из положения.",
+   "speak": false
   },
   {
    "id": "molodye-issledovateli-vzglyad-v-proshloe-nastoyasc",
@@ -5546,7 +5715,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "sovremennoe-pravo-rossii-problemy-i-perspektivy",
@@ -5578,7 +5748,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ugolovnoe-pravo-rossii-sluzhebnye-prestupleniya",
@@ -5610,7 +5781,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "minin-economy",
@@ -5644,7 +5816,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Отправка по email из положения."
+   "check": "Отправка по email из положения.",
+   "speak": false
   },
   {
    "id": "hse-information-society-law-2026",
@@ -5679,7 +5852,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Форма регистрации опубликована, но её поля не отображаются в доступном тексте."
+   "check": "Форма регистрации опубликована, но её поля не отображаются в доступном тексте.",
+   "speak": true
   },
   {
    "id": "ranepa-arctic-development-2026",
@@ -5714,7 +5888,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Регистрационная форма требует JavaScript."
+   "check": "Регистрационная форма требует JavaScript.",
+   "speak": true
   },
   {
    "id": "aktualnye-voprosy-razvitiya-sovremennyh-ekonomiche",
@@ -5748,7 +5923,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "duhovno-nravstvennaya-kultura-v-vysshey",
@@ -5780,7 +5956,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "instituty-i-mehanizmy-innovacionnogo-razvitiya-mir",
@@ -5814,7 +5991,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "liceyskie-chteniya-shag-v-buduschee",
@@ -5846,7 +6024,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "mediapravo-2026",
@@ -5880,7 +6059,8 @@
     "radar"
    ],
    "eligText": "Юристы, исследователи и практики медиакоммуникаций, студенты, аспиранты и преподаватели.",
-   "check": "Москва, Мясницкая, 11."
+   "check": "Москва, Мясницкая, 11.",
+   "speak": true
   },
   {
    "id": "molodoy-issledovatel",
@@ -5912,7 +6092,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "nauchnyy-poisk-molodezhi-xxi-veka-xxiii-konferenci",
@@ -5944,7 +6125,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "sovremennye-socialno-gumanitarnye-tehnologii-tradi",
@@ -5976,7 +6158,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "teoriya-i-praktika-sovremennoy-nauki",
@@ -6008,7 +6191,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "civilizacionnyy-potencial-rossiyskih-regionov-vn",
@@ -6040,7 +6224,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "zakonnost-i-pravoporyadok-pravo-i-obrazovanie",
@@ -6072,7 +6257,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "k-120-letiyu-reformatorskih-preobrazovaniy-v-rossi",
@@ -6104,7 +6290,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "teoreticheskie-i-prakticheskie-aspekty-cifrovizaci",
@@ -6136,7 +6323,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "vi-socio-logos",
@@ -6168,7 +6356,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "xv-mezhdunarodnyy-molodezhnyy-yuridicheskiy-forum",
@@ -6200,7 +6389,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "fa-teds-2026",
@@ -6234,7 +6424,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Анонс fa.ru вернул 403; условия подтверждены собственным сайтом конференции."
+   "check": "Анонс fa.ru вернул 403; условия подтверждены собственным сайтом конференции.",
+   "speak": true
   },
   {
    "id": "transport-i-logistika-ustoychivogo-razvitiya-terri",
@@ -6266,7 +6457,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "upravlenie-dokumentaciey-v-cifrovoy-srede-ix-konfe",
@@ -6298,7 +6490,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "aktualnye-voprosy-protivodeystviya-korrupcii-v-pub",
@@ -6330,7 +6523,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "aktualnye-problemy-nauki-vzglyad-studentov",
@@ -6362,7 +6556,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "nauka-novyh-vozmozhnostey-2026",
@@ -6394,7 +6589,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ohrana-i-zaschita-prav-i-zakonnyh-interesov-v-sovr",
@@ -6426,7 +6622,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "imemo-world-energy-2026",
@@ -6460,7 +6657,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Файлы заявки DOCX и требований DOC не удалось прочитать через веб-источник; их содержание и объём статьи не подтверждены, требуется проверка самих файлов."
+   "check": "Файлы заявки DOCX и требований DOC не удалось прочитать через веб-источник; их содержание и объём статьи не подтверждены, требуется проверка самих файлов.",
+   "speak": true
   },
   {
    "id": "civilisticheskoe-nasledie-professora-t-i-illariono",
@@ -6492,7 +6690,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "gostepriimnaya-rossiya-iii-konferenciya",
@@ -6524,7 +6723,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "rea-khasbulatov-2026",
@@ -6558,7 +6758,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Форма опубликована организатором, но её содержимое при проверке не загрузилось."
+   "check": "Форма опубликована организатором, но её содержимое при проверке не загрузилось.",
+   "speak": true
   },
   {
    "id": "hasbulatovskie-chteniya-2026-mirovaya-ekonomika-me",
@@ -6592,7 +6793,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "molodye-uchenye-ekonomike-regiona",
@@ -6626,7 +6828,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "molodezhnaya-nedelya-nauki-ipmeit",
@@ -6658,7 +6861,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "problemy-i-perspektivy-sovremennogo-turizma",
@@ -6690,7 +6894,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ustoychivoe-razvitie-apk-v-novoy-realnosti-ix-shal",
@@ -6722,7 +6927,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "sovremennye-pravovye-problemy-vzglyad-molodogo-pok",
@@ -6754,7 +6960,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "civilizacionnye-aspekty-razvitiya-arkticheskih-reg",
@@ -6786,7 +6993,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "antikorrupcionnyy-kontrol-kak-klyuchevoy-element-g",
@@ -6818,7 +7026,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "gosudarstvennoe-upravlenie-i-menedzhment",
@@ -6850,7 +7059,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "gosudarstvennoe-upravlenie-i-menedzhment-iv-konfer",
@@ -6882,7 +7092,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "spbu-medicine-law-2026",
@@ -6916,7 +7127,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Статьи для планируемого сборника направляют отдельно до 1 февраля 2027 на med.law2026@spbu.ru; этот срок не является дедлайном доклада."
+   "check": "Статьи для планируемого сборника направляют отдельно до 1 февраля 2027 на med.law2026@spbu.ru; этот срок не является дедлайном доклада.",
+   "speak": true
   },
   {
    "id": "sudebnaya-vlast-v-usloviyah-novyh-vyzovov",
@@ -6948,7 +7160,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "k-30-letiyu-ugolovnogo-kodeksa-rossiyskoy-federaci",
@@ -6980,7 +7193,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "molodezhnaya-nauka-severa",
@@ -7012,7 +7226,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "regulirovanie-otechestvennoy-ekonomiki-istoriche",
@@ -7046,7 +7261,8 @@
     "radar"
    ],
    "eligText": "Докладчики — студенты, аспиранты и молодые исследователи без учёной степени до 35 лет.",
-   "check": "Форма подачи требует входа; на странице есть небольшое расхождение времени закрытия регистрации слушателей."
+   "check": "Форма подачи требует входа; на странице есть небольшое расхождение времени закрытия регистрации слушателей.",
+   "speak": true
   },
   {
    "id": "socialnye-problemy-molodezhi-globalnyy-regionaln",
@@ -7078,7 +7294,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ranepa-data-economy-2026",
@@ -7112,7 +7329,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Форма требует JavaScript; отправка заявки в рамках проверки не выполнялась."
+   "check": "Форма требует JavaScript; отправка заявки в рамках проверки не выполнялась.",
+   "speak": true
   },
   {
    "id": "za-prava-trudyaschihsya-trudovomu-kodeksu-rf-25-le",
@@ -7144,7 +7362,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "innovacionnoe-razvitie-ekonomiki-instrumenty-i-teh",
@@ -7176,7 +7395,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "osnovnye-tendencii-razvitiya-rossiyskogo-zakonodat",
@@ -7208,7 +7428,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "socialnaya-bezopasnost-v-evraziyskom-prostranstve",
@@ -7240,7 +7461,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ekonomika-dannyh-i-cifrovaya-transformaciya-obsche",
@@ -7272,7 +7494,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "hse-lyubimov-2027",
@@ -7308,7 +7531,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Контакт: schunareva@hse.ru."
+   "check": "Контакт: schunareva@hse.ru.",
+   "speak": true
   },
   {
    "id": "xxiii-dekabrskie-yuridicheskie-chteniya-ustoychivo",
@@ -7340,7 +7564,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "aktualnye-voprosy-upravleniya-personalom-viii-konf",
@@ -7372,7 +7597,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "istoriya-i-novye-vyzovy-sovremennoy-yuridicheskoy",
@@ -7404,7 +7630,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "kommunikacii-2026-reklama-pr-i-zhurnalistika",
@@ -7436,7 +7663,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "konstitucionnoe-pravo-na-samoopredelenie-naroda",
@@ -7468,7 +7696,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "mediakultura-tehnologii-konstruirovaniya-i-prodv",
@@ -7500,7 +7729,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "obschestvo-gosudarstvo-upravlenie-v-polietnokonfes",
@@ -7532,7 +7762,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "sovremennoe-chastnoe-pravo-v-usloviyah-formirovani",
@@ -7564,7 +7795,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "tehnologii-2026",
@@ -7596,7 +7828,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ugolovno-pravovoy-forum-molodyh-uchenyh-im-m-n-ger",
@@ -7628,7 +7861,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ugolovnyy-process-i-kriminalistika-pravovye-osnovy",
@@ -7660,7 +7894,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "fedorovskie-chteniya-2026",
@@ -7692,7 +7927,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "nauka-i-obrazovanie-dostizheniya-i",
@@ -7724,7 +7960,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "razvitie-otrasley-apk-na-osnove",
@@ -7756,7 +7993,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "upravlenie-razvitiem-socialno-ekonomicheskih-siste",
@@ -7790,7 +8028,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "sovremennaya-mirovaya-ekonomika-vyzovy-i",
@@ -7824,7 +8063,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "sovremennye-tendencii-upravleniya-i-ekonomiki-umc",
@@ -7856,7 +8096,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "byudzhetno-nalogovaya-politika-gosudarstva-vyzovy",
@@ -7890,7 +8131,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "ugolovnyy-zakon-put-k-sovershenstvu",
@@ -7922,7 +8164,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "aktualnye-problemy-borby-s-prestupnostyu",
@@ -7954,7 +8197,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "razvitie-potrebitelskogo-rynka-rossii",
@@ -7986,7 +8230,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "teoriya-i-praktika-sovremennoy-nauki-vzglyad-molod",
@@ -8018,7 +8263,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "festival-prava",
@@ -8050,7 +8296,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "cifrovaya-kooperaciya-i-intellektualnye-sistemy-5",
@@ -8082,7 +8329,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "excel-12",
@@ -8115,7 +8363,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Онлайн/очный формат не заявлен однозначно; прежнее обозначение из Excel не подтверждено."
+   "check": "Онлайн/очный формат не заявлен однозначно; прежнее обозначение из Excel не подтверждено.",
+   "speak": false
   },
   {
    "id": "strategiya-razvitiya-cifrovoy-ekonomiki-zelenoy-en",
@@ -8147,7 +8396,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "statistika-i-analiz-dannyh-hgu",
@@ -8179,7 +8429,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "finansovaya-gramotnost-znaniya-dlya-zhizni",
@@ -8213,7 +8464,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "do-i-posle-vestfalya",
@@ -8245,7 +8497,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "konstitucionalizm-itogi-i-perspektivy",
@@ -8277,7 +8530,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "konstitucionnye-osnovy-protivodeystviya-prestupnosti",
@@ -8309,7 +8563,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "xvii-konstitucionnye-chteniya-dvfu",
@@ -8341,7 +8596,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "xxv-konkurs-veniaminova",
@@ -8375,7 +8631,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": false
   },
   {
    "id": "modeli-regulirovaniya-ekonomiki-v-mirovoy",
@@ -8409,7 +8666,8 @@
     "radar"
    ],
    "eligText": "Исследователи, докладчики, организаторы секций и слушатели; отбор по научной новизне и тематике.",
-   "check": "Темы: причины, границы, инструменты и исторический опыт регулирования."
+   "check": "Темы: причины, границы, инструменты и исторический опыт регулирования.",
+   "speak": true
   },
   {
    "id": "xv-konkurs-nauchnyh-rabot-studentov-i-aspirantov-p",
@@ -8441,7 +8699,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": false
   },
   {
    "id": "gosudarstvennoe-upravlenie-vyzovy-i-proryvy",
@@ -8473,7 +8732,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "informacionnye-tehnologii-v-ekonomike-upravlenii",
@@ -8505,7 +8765,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "prostranstvennoe-razvitie-territoriy",
@@ -8537,7 +8798,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "yasinskaya-konferenciya-2027",
@@ -8571,7 +8833,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "otkrytyy-dialog-budushee-mira",
@@ -8603,7 +8866,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": false
   },
   {
    "id": "konkurs-nir-im-n-v-pashkevich-ekonomika-nauchnogo",
@@ -8637,7 +8901,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": false
   },
   {
    "id": "teoriya-i-praktika-sudebnoy-ekspertizy",
@@ -8669,7 +8934,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "cbr-monetary-policy-review-2027",
@@ -8702,7 +8968,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Ссылка на подачу официальная, но содержимое формы VCV не отобразилось."
+   "check": "Ссылка на подачу официальная, но содержимое формы VCV не отобразилось.",
+   "speak": true
   },
   {
    "id": "nacionalnoe-dostoyanie-rossii-2027",
@@ -8734,7 +9001,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "tendencii-ekonomicheskogo-razvitiya-v-xxi-veke",
@@ -8766,7 +9034,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "logika-i-metodologiya-nauchnyh-issledovaniy-viii-k",
@@ -8798,7 +9067,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "konkurs-nauchnyh-rabot-dostoinstvo-pamyati-g-e-bur",
@@ -8830,7 +9100,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": false
   },
   {
    "id": "moya-zakonotvorcheskaya-iniciativa-2027",
@@ -8862,7 +9133,8 @@
    "sources": [
     "conf"
    ],
-   "eligText": ""
+   "eligText": "",
+   "speak": true
   },
   {
    "id": "hse-rlms-users-2027",
@@ -8897,7 +9169,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Контакт rlms@hse.ru."
+   "check": "Контакт rlms@hse.ru.",
+   "speak": true
   },
   {
    "id": "excel-6",
@@ -8930,7 +9203,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Условия и даты ещё не подтверждены на сайте организатора."
+   "check": "Условия и даты ещё не подтверждены на сайте организатора.",
+   "speak": true
   },
   {
    "id": "excel-13",
@@ -8965,7 +9239,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Проверка 30.10.2026: источник дважды вернул 500; год сезона и даты не подтверждены."
+   "check": "Проверка 30.10.2026: источник дважды вернул 500; год сезона и даты не подтверждены.",
+   "speak": false
   },
   {
    "id": "hse-history",
@@ -8999,7 +9274,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Дедлайн и порядок регистрации требуют уточнения."
+   "check": "Дедлайн и порядок регистрации требуют уточнения.",
+   "speak": true
   },
   {
    "id": "excel-4",
@@ -9032,7 +9308,8 @@
    "sources": [
     "radar"
    ],
-   "check": "Условия и даты ещё не подтверждены на сайте организатора."
+   "check": "Условия и даты ещё не подтверждены на сайте организатора.",
+   "speak": true
   }
  ]
 }
