@@ -135,6 +135,22 @@ function filtered(opts = {}) {
   return a;
 }
 
+/* ───── бейджи организаций (монограммы, не настоящие логотипы) ───── */
+const BADGE = ["#24208a","#7a5a12","#0f6b5c","#8a2f6a","#1c5f9a","#a14a1b","#4b3aa8","#3d6b1f"];
+function initials(org) {
+  org = (org || "").replace(/[«»"“”]/g, "").trim();
+  if (!org) return "?";
+  const acr = org.match(/(?:^|[\s,(])([А-ЯЁA-Z]{2,6})(?=$|[\s,).])/);
+  if (acr) return acr[1].slice(0, 4);
+  const w = org.split(/[\s,;-]+/).filter(x => /^[А-ЯЁA-Z]/.test(x));
+  return ((w[0] || org)[0] + ((w[1] || "")[0] || "")).toUpperCase().slice(0, 3);
+}
+function orgBadge(org, sm) {
+  let h = 0; for (const ch of org || "?") h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return `<span class="org-b${sm ? " sm" : ""}" style="background:${BADGE[h % BADGE.length]}" aria-hidden="true">${esc(initials(org))}</span>`;
+}
+const LOGO = `<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#c9a24b"/><circle cx="24" cy="24" r="16" fill="none" stroke="#12104a" stroke-opacity=".35" stroke-width="1.2"/><circle cx="24" cy="24" r="10.5" fill="none" stroke="#12104a" stroke-opacity=".35" stroke-width="1.2"/><path d="M16 33V15l16 18V15" fill="none" stroke="#12104a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="11" r="2.6" fill="#12104a"/></svg>`;
+
 /* ───── разметка карточек ───── */
 function facts(x) {
   const f = [];
@@ -154,7 +170,7 @@ function dateBlock(x) {
 function row(x) {
   const m = matches[x.id], st = tracker[x.id];
   return `<article class="row${x.open ? "" : " past"}" data-open="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.title)}">
-    ${dateBlock(x)}
+    ${dateBlock(x)}${orgBadge(x.org || x.city)}
     <div style="min-width:0"><h3 class="t">${x.isNew ? '<span class="tag new">новое</span>' : ""}${x.kind !== "conf" ? `<span class="tag">${L.kind[x.kind]}</span>` : ""}${esc(x.title)}${m ? `<span class="match" title="${esc(m.why)}">★ ${m.score}%</span>` : ""}</h3>
       <div class="o">${esc([x.org, x.city].filter(Boolean).join(" · ") || "Организатор уточняется")}${x.whenLabel && x.start ? ` · проходит ${esc(x.whenLabel)}` : ""}</div>
       <div class="facts">${facts(x)}</div></div>
@@ -179,8 +195,8 @@ function renderFeed() {
   const mineCount = Object.keys(tracker).length;
   const matchCount = Object.keys(matches).filter(id => byId(id)?.open).length;
   view.innerHTML = `
-  <div class="head-row"><div><div class="eyebrow">${TODAY.getDate()} ${MONTHS_G[TODAY.getMonth()]} · ${["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"][TODAY.getDay()]}</div><h1 class="h1">Научный календарь</h1>
-    <p class="lead">Дедлайны, события и ваши заявки — на одной шкале времени.</p></div></div>
+  <section class="hero"><div class="eyebrow">${TODAY.getDate()} ${MONTHS_G[TODAY.getMonth()]} · ${["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"][TODAY.getDay()]}</div><h1 class="h1">Научный календарь</h1>
+    <p class="lead">Дедлайны, события и ваши заявки — на одной шкале времени.</p><div class="rule"><b></b><i></i></div></section>
   <div class="stats">
     <div class="card stat gold"><b>${open.length}</b><span>открыт приём заявок</span></div>
     <div class="card stat"><b>${hot.length}</b><span>горят в ближайшие 7 дней</span></div>
@@ -296,7 +312,7 @@ function renderSources() {
   view.innerHTML = `<div class="head-row"><div><div class="eyebrow">Откуда данные</div><h1 class="h1">Источники</h1>
     <p class="lead">Сайты и рассылки, которые мы отслеживаем. Скрипт собирает находки во «входящие» — в календарь они попадают только после проверки.</p></div></div>
   <div class="stats"><div class="card stat gold"><b>${SRC.length}</b><span>источников</span></div><div class="card stat"><b>${SRC.filter(x => x.status === "работает").length}</b><span>читаются скриптом</span></div><div class="card stat"><b>${SRC.filter(x => x.origin === "новый").length}</b><span>добавлено сейчас</span></div><div class="card stat"><b>${items.length}</b><span>находок во входящих</span></div></div>
-  <div class="list">${SRC.map(x => `<div class="card pf-item"><div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap"><b>${esc(x.name)}</b><span class="st-pill">${esc(x.kind)}${x.origin === "новый" ? " · новый" : ""}</span></div>
+  <div class="list">${SRC.map(x => `<div class="card pf-item"><div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap"><span class="src-h">${orgBadge(x.name.replace(/\(.*\)/, ""), true)}<b>${esc(x.name)}</b></span><span class="st-pill">${esc(x.kind)}${x.origin === "новый" ? " · новый" : ""}</span></div>
     <div class="o">${esc(x.scope)}</div><div class="rw" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="fact ${x.status === "работает" ? "good" : "hold"}">${esc(x.status)}</span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Открыть ↗</a>` : ""}</div></div>`).join("")}</div>
   <div class="month"><h2>Входящие находки</h2><span>${INBOX.fetchedAt ? "собрано " + esc(INBOX.fetchedAt.slice(0, 10)) : ""}</span></div>
   ${items.length ? `<div class="list">${items.slice(0, 60).map(i => `<a class="card pf-item" style="text-decoration:none;color:inherit" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(i.title)}</b><div class="o">${esc(name(i.source))}${i.org ? " · " + esc(i.org.slice(0, 90)) : ""}${i.city ? " · " + esc(i.city) : ""}</div><div class="facts">${i.deadline ? `<span class="fact hold">приём до ${fmtD(i.deadline)}</span>` : ""}${i.start ? `<span class="fact">проходит ${fmtD(i.start)}${i.end && i.end !== i.start ? " – " + fmtD(i.end) : ""}</span>` : ""}</div></a>`).join("")}</div>` : '<div class="card empty"><b>Пока пусто</b>Запустите <code>python3 scripts/fetch_sources.py</code>.</div>'}`;
@@ -312,6 +328,7 @@ function renderChrome() {
   const cnt = {feed: open.length, me: Object.keys(matches).length || "", tracker: Object.keys(tracker).length || "", portfolio: ""};
   $("nav").innerHTML = VIEWS.map(v => `<a href="#/${v.id}" ${ui.view === v.id ? 'aria-current="page"' : ""}>${ic(v.icon)}${v.name}${cnt[v.id] ? `<span class="n${v.id === "feed" && hot ? " hot" : ""}">${cnt[v.id]}</span>` : ""}</a>`).join("");
   $("tabbar").innerHTML = VIEWS.map(v => `<a href="#/${v.id}" ${ui.view === v.id ? 'aria-current="page"' : ""}>${ic(v.icon)}${v.name === "Под мою тему" ? "Мне" : v.name}</a>`).join("");
+  document.querySelector(".logo").innerHTML = LOGO;
   $("todayChip").innerHTML = `Сегодня <b>${TODAY.getDate()} ${MONTHS_G[TODAY.getMonth()]}</b>`;
   const up = DATA.meta.updatedAt ? new Date(DATA.meta.updatedAt) : null;
   $("sideCard").innerHTML = `<b>${EV.length} мероприятий</b><br>${open.length} с открытым приёмом.<br>Данные от ${up ? `${up.getDate()} ${MONTHS_G[up.getMonth()]} ${up.getFullYear()}` : "—"}. Сроки сверяйте по ссылке организатора.`;
@@ -330,7 +347,7 @@ function openDrawer(id) {
     : x.verified === false ? `<div class="trust bad">${I.cap}<div><b>Не подтверждено организатором.</b> ${esc(x.check || "Условия и даты нужно уточнить.")}</div></div>`
     : `<div class="trust">${I.link}<div>Данные взяты из информационного письма. Перед подачей сверьте сроки по ссылке.</div></div>`;
   $("drawer").innerHTML = `
-  <div class="dr-head"><button class="dr-x" id="drX" aria-label="Закрыть">${I.x}</button>
+  <div class="dr-head"><button class="dr-x" id="drX" aria-label="Закрыть">${I.x}</button><div style="float:left;margin:0 12px 4px 0">${orgBadge(x.org || x.city)}</div>
     <span class="tag">${L.kind[x.kind]}</span>${x.isNew ? '<span class="tag" style="background:#fff">новое</span>' : ""}
     <h2 id="drTitle">${esc(x.title)}</h2><div class="o">${esc([x.org, x.city].filter(Boolean).join(" · ") || "Организатор уточняется")}</div></div>
   <div class="dr-body">
