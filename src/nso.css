@@ -356,3 +356,12 @@ html,body{max-width:100%;overflow-x:clip}
 .hero2-l .h1{font-size:clamp(44px,7.2vw,92px);line-height:1;font-weight:700;text-transform:uppercase;letter-spacing:.005em;color:#fff;margin:8px 0 14px}
 .hero2-l .lead{font-size:clamp(15px,1.5vw,18px);max-width:560px}
 @media (max-width:560px){.hero2-l .h1{font-size:clamp(38px,12vw,56px)}}
+
+/* логотип Финуниверситета в шапке */
+.brand .fu{display:block;flex:none;line-height:0}
+.brand .fu img{height:46px;width:auto;display:block}
+.brand .vdiv{flex:none;width:1.5px;height:44px;background:var(--gold);opacity:.8;border-radius:2px}
+@media (max-width:860px){.brand{gap:10px}.brand .fu img{height:26px}.brand .vdiv{height:30px}}
+@media (max-width:480px){.brand b{font-size:14px}.brand .fu img{height:22px}}
+@media (min-width:861px){.side{gap:18px}.brand{gap:12px}.brand b{font-size:16px;letter-spacing:.02em}.brand span{font-size:10.5px}.brand .fu img{height:42px}.logo,.logo img{height:46px}.nav{gap:2px}.nav a{padding:8px 11px;font-size:14px}.side-foot{display:none}}
+@media (min-width:861px){.side-foot{display:block}}
