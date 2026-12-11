@@ -55,8 +55,9 @@ let steps = ls("steps", {});                // id -> {abstract:true,...}
 let results = ls("results", {});            // id -> {res,pub,talk}
 let custom = ls("custom", []);              // свои участия вне базы
 let profile = ls("profile", {name:"",uni:"",course:"3",advisor:"",topic:""});
-const ui = Object.assign({view:"feed",scope:"open",topic:"",kind:"",format:"",sort:"deadline",chips:{}}, ls("ui", {}));
+const ui = Object.assign({view:"feed",scope:"all",topic:"",kind:"",format:"",sort:"deadline",chips:{}}, ls("ui", {}));
 ui.chips = ui.chips || {};
+if (!ls("scope-all-v1", false)) { ui.scope = "all"; lsSet("scope-all-v1", true); }
 const saveUI = () => lsSet("ui", {scope:ui.scope,topic:ui.topic,kind:ui.kind,format:ui.format,sort:ui.sort,chips:ui.chips});
 
 /* ───── даты и подготовка данных ───── */
@@ -72,7 +73,7 @@ const cdText = n => n < 0 ? `прошёл ${-n} ${plural(-n,"день","дня",
 const cdShort = n => n < 0 ? "прошёл" : n === 0 ? "сегодня" : n === 1 ? "завтра" : `${n} ${plural(n,"день","дня","дней")}`;
 const latestAdded = DATA.events.reduce((m, e) => e.added && e.added > m ? e.added : m, "");
 
-const EV = DATA.events.filter(e => e.speak !== false).map(e => {
+const EV = DATA.events.map(e => {
   const dl = pd(e.deadline), st = pd(e.start), en = pd(e.end || e.start);
   const left = dl ? diff(dl) : null;
   const o = Object.assign({}, e, {dl, st, en, left,
@@ -218,6 +219,7 @@ function renderFeed() {
   list.forEach(x => { const k = bucket(x); let g = groups.find(g => g.k === k); if (!g) { g = {k, items: []}; groups.push(g); } g.items.push(x); });
   const order = ["В ближайшие 7 дней", "В течение месяца", "Позже", "Без точного срока", "Прошли", "Архив"];
   groups.sort((a, b) => order.indexOf(a.k) - order.indexOf(b.k));
+  groups.forEach(g => { if (g.k === "Прошли") g.items.reverse(); });
   const cnt = k => EV.filter(x => passChip(x, k) && (ui.scope === "all" || (ui.scope === "open" ? x.open : ui.scope === "upcoming" ? x.upcoming : !x.upcoming))).length;
   const chk = (k, l) => `<label class="ck"><input type="checkbox" data-chip="${k}"${ui.chips[k] ? " checked" : ""}><span>${l}</span><em>${cnt(k)}</em></label>`;
   const rad = (name, v, l, cur, n) => `<label class="ck"><input type="radio" name="${name}" data-${name}="${v}"${cur === v ? " checked" : ""}><span>${l}</span>${n != null ? `<em>${n}</em>` : ""}</label>`;
@@ -230,7 +232,7 @@ function renderFeed() {
     <div class="h1-sub">Финансового факультета</div><i class="dash"></i>
     <div class="hero3-grid">
       <div class="feat-wrap"><h2 class="sec-big">Сейчас:</h2><ul class="feat">
-        <li><span class="ico"><svg viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg></span><p>Открыт приём на <b>${open.length}</b> ${plural(open.length, "площадку", "площадки", "площадок")}, где можно выступить</p></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg></span><p>Открыт приём на <b>${open.length}</b> ${plural(open.length, "площадку", "площадки", "площадок")}</p></li>
         <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><p>Подберём площадку <a href="#/me">под тему вашей работы</a></p></li>
         <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 0-4 4v4a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p>Ещё <a href="#/opps">гранты, стипендии и школы</a> на весь учебный год</p></li>
         <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><p>В ваших заявках: <b>${Object.keys(tracker).length}</b>${Object.keys(matches).length ? ` · под тему подходит <b>${Object.keys(matches).filter(id => byId(id)?.open).length}</b>` : ""}</p></li>
