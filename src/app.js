@@ -178,15 +178,15 @@ function renderFeed() {
   const mineCount = Object.keys(tracker).length;
   const matchCount = Object.keys(matches).filter(id => byId(id)?.open).length;
   view.innerHTML = `
-  <div class="head-row"><div><div class="eyebrow">Зима–весна 2026/27</div><h1 class="h1">Куда подать доклад</h1>
-    <p class="lead">Единый календарь из двух источников: дедлайны, даты проведения, условия для бакалавров и статус проверки.</p></div></div>
+  <div class="head-row"><div><div class="eyebrow">${TODAY.getDate()} ${MONTHS_G[TODAY.getMonth()]} · ${["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"][TODAY.getDay()]}</div><h1 class="h1">Научный календарь</h1>
+    <p class="lead">Дедлайны, события и ваши заявки — на одной шкале времени.</p></div></div>
   <div class="stats">
     <div class="card stat gold"><b>${open.length}</b><span>открыт приём заявок</span></div>
     <div class="card stat"><b>${hot.length}</b><span>горят в ближайшие 7 дней</span></div>
     <div class="card stat"><b>${matchCount || "—"}</b><span>${matchCount ? "подходят моей теме" : "<a href='#/me'>задайте тему</a> для подбора"}</span></div>
     <div class="card stat"><b>${mineCount}</b><span>в моём трекере</span></div>
   </div>
-  ${hot.length && ui.scope === "open" ? `<section class="hot" aria-label="Горящие дедлайны"><div class="hot-h"><span class="dot"></span>Горят — успейте подать</div>
+  ${hot.length && ui.scope === "open" ? `<section class="hot" aria-label="Горящие дедлайны"><div class="hot-h"><span class="dot"></span>Ближайшие дедлайны</div>
     <div class="hot-grid">${hot.slice(0, 4).map(x => `<button class="hot-card${x.left <= 2 ? " u1" : ""}" data-open="${esc(x.id)}"><span class="cd${x.left > 2 ? " s" : ""}">${cdText(x.left)} · ${fmtD(x.deadline)}</span><h3>${esc(x.title)}</h3><small>${esc(x.org || x.city)}</small></button>`).join("")}</div></section>` : ""}
   <div class="bar">
     <div class="bar-row"><div class="seg" role="group" aria-label="Что показывать">
