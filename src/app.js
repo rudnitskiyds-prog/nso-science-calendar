@@ -187,8 +187,8 @@ function ringHTML(x, big) {
 }
 function card2(x) {
   const m = matches[x.id], st = tracker[x.id];
-  return `<article class="c2${x.open ? "" : " past"}" data-open="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.title)}">
-    <div class="c2-top">${ringHTML(x)}<div class="c2-meta"><span class="c2-kind">${L.kind[x.kind]}${x.isNew ? " · новое" : ""}</span>
+  return `<article class="c2${x.open ? "" : " past"}${x.open && x.left <= 3 && !x.deadlineApprox ? " hot" : ""}" data-open="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.title)}">
+    <div class="c2-top">${dateBlock(x)}<div class="c2-meta"><span class="c2-kind">${L.kind[x.kind]}${x.isNew ? " · новое" : ""}</span>
       <span class="c2-date">${x.dl ? (x.deadlineApprox ? "ориентир " : "приём до ") + fmtD(x.deadline) : "срок не указан"}</span></div>
       ${m ? `<span class="match" title="${esc(m.why)}">★ ${m.score}%</span>` : ""}</div>
     <h3 class="c2-t">${esc(x.title)}</h3>
@@ -226,7 +226,7 @@ function renderFeed() {
       <h1 class="h1">Научный календарь</h1>
       <p class="lead">Только площадки, где можно выступить с докладом: найдите свою, отметьте заявку и не пропустите срок.</p>
       <div class="hero2-k"><span><b>${open.length}</b> открыт приём</span><span><b>${Object.keys(tracker).length}</b> в заявках</span>${Object.keys(matches).length ? `<span><b>${Object.keys(matches).filter(id => byId(id)?.open).length}</b> под вашу тему</span>` : `<a href="#/me">подобрать под тему →</a>`}</div></div>
-    ${next ? `<aside class="next" aria-label="Ближайший дедлайн"><div class="next-h">Ближайший дедлайн</div>${ringHTML(next, true)}
+    ${next ? `<aside class="next" aria-label="Ближайший дедлайн"><div class="next-h">Ближайший дедлайн</div>${dateBlock(next)}
       <h2 class="next-t">${esc(next.title)}</h2><div class="o">${esc(next.org || next.city || "")}</div>
       <div class="next-a"><button class="btn pri sm" data-open="${esc(next.id)}">Открыть</button><button class="btn sm" data-mark="${esc(next.id)}">${tracker[next.id] ? "✓ В заявках" : "+ В заявки"}</button></div></aside>` : ""}
   </section>
