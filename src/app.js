@@ -226,21 +226,14 @@ function renderFeed() {
   const scopeN = s => EV.filter(x => s === "all" || (s === "open" ? x.open : s === "upcoming" ? x.upcoming : !x.upcoming)).length;
   const active = Object.values(ui.chips).filter(Boolean).length + (ui.topic ? 1 : 0) + (ui.kind ? 1 : 0) + (ui.format ? 1 : 0);
   view.innerHTML = `
-  <section class="hero3">
-    <div class="eyebrow">${TODAY.getDate()} ${MONTHS_G[TODAY.getMonth()]} · ${["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"][TODAY.getDay()]}</div>
-    <h1 class="h1">Научный календарь</h1>
-    <div class="h1-sub">Финансового факультета</div><i class="dash"></i>
-    <div class="hero3-grid">
-      <div class="feat-wrap"><h2 class="sec-big">Сейчас:</h2><ul class="feat">
-        <li><span class="ico"><svg viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg></span><p>Открыт приём на <b>${open.length}</b> ${plural(open.length, "площадку", "площадки", "площадок")}</p></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><p>Подберём площадку <a href="#/me">под тему вашей работы</a></p></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 0-4 4v4a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><p>Ещё <a href="#/opps">гранты, стипендии и школы</a> на весь учебный год</p></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><p>В ваших заявках: <b>${Object.keys(tracker).length}</b>${Object.keys(matches).length ? ` · под тему подходит <b>${Object.keys(matches).filter(id => byId(id)?.open).length}</b>` : ""}</p></li>
-      </ul></div>
-      ${next ? `<aside class="next" aria-label="Ближайший дедлайн"><div class="next-h">Ближайший дедлайн</div>${dateBlock(next)}
-        <h2 class="next-t">${esc(next.title)}</h2><div class="o">${esc(next.org || next.city || "")}</div>
-        <div class="next-a"><button class="btn pri sm" data-open="${esc(next.id)}">Открыть</button><button class="btn sm" data-mark="${esc(next.id)}">${tracker[next.id] ? "✓ В заявках" : "+ В заявки"}</button></div></aside>` : ""}
-    </div>
+  <section class="hero2">
+    <div class="hero2-l"><div class="eyebrow">${TODAY.getDate()} ${MONTHS_G[TODAY.getMonth()]} · ${["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"][TODAY.getDay()]}</div>
+      <h1 class="h1">Научный календарь</h1>
+      <p class="lead">Конференции, форумы и конкурсы в одном месте: найдите свою площадку, отметьте заявку и не пропустите срок.</p>
+      <div class="hero2-k"><span><b>${open.length}</b> открыт приём</span><span><b>${Object.keys(tracker).length}</b> в заявках</span>${Object.keys(matches).length ? `<span><b>${Object.keys(matches).filter(id => byId(id)?.open).length}</b> под вашу тему</span>` : `<a href="#/me">подобрать под тему →</a>`}<a href="#/opps">гранты и стипендии →</a><a href="#/sources">источники данных →</a></div></div>
+    ${next ? `<aside class="next" aria-label="Ближайший дедлайн"><div class="next-h">Ближайший дедлайн</div>${dateBlock(next)}
+      <h2 class="next-t">${esc(next.title)}</h2><div class="o">${esc(next.org || next.city || "")}</div>
+      <div class="next-a"><button class="btn pri sm" data-open="${esc(next.id)}">Открыть</button><button class="btn sm" data-mark="${esc(next.id)}">${tracker[next.id] ? "✓ В заявках" : "+ В заявки"}</button></div></aside>` : ""}
   </section>
   <div class="feed-layout">
     <details class="fpanel"${innerWidth > 980 || fpOpen ? " open" : ""}><summary>Фильтры${active ? ` <b>${active}</b>` : ""}</summary>
