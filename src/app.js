@@ -191,7 +191,7 @@ function card2(x) {
   const m = matches[x.id], st = tracker[x.id];
   return `<article class="c2${x.open ? "" : " past"}${x.open && x.left <= 3 && !x.deadlineApprox ? " hot" : ""}" data-open="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.title)}">
     <div class="c2-top">${dateBlock(x)}<div class="c2-meta"><span class="c2-kind">${L.kind[x.kind]}${x.isNew ? " · новое" : ""}</span>
-      <span class="c2-date">${x.dl ? (x.deadlineApprox ? "ориентир " : "приём до ") + fmtD(x.deadline) : "срок не указан"}</span></div>
+      <span class="c2-date">${x.dl ? (x.deadlineApprox ? "ориентир по сроку" : x.left < 0 ? "приём завершён" : "приём заявок") : "срок не указан"}</span></div>
       ${m ? `<span class="match" title="${esc(m.why)}">★ ${m.score}%</span>` : ""}</div>
     <h3 class="c2-t">${esc(x.title)}</h3>
     <div class="o">${esc([x.org, x.city].filter(Boolean).join(" · ") || "Организатор уточняется")}</div>
@@ -632,7 +632,7 @@ function oCard(x) {
   const st = oState(x), n = oLeft(x);
   return `<article class="c2${st === "closed" ? " past" : ""}${st === "open" && n <= 3 ? " hot" : ""}" data-opp="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.name)}">
     <div class="c2-top">${oTile(x)}<div class="c2-meta"><span class="c2-kind">${esc(x.category)}</span>
-      <span class="c2-date">${x.deadline ? "приём до " + fmtD(x.deadline) : esc(x.status)}</span></div></div>
+      <span class="c2-date">${x.deadline ? (oState(x) === "closed" ? "приём завершён" : "приём заявок") : esc(x.status)}</span></div></div>
     <h3 class="c2-t">${esc(x.name)}</h3><div class="o">${esc(x.organizer)}</div>
     ${x.amount ? `<div class="c2-when">${esc(x.amount)}</div>` : x.benefits ? `<div class="c2-when">${esc(x.benefits)}</div>` : ""}
     <div class="facts"><span class="fact ${oFit(x)}">${esc(x.fit)}</span>${x.priority === "Высокий" ? '<span class="fact good">Высокий приоритет</span>' : ""}${x.status === "Подтверждено 2026/27" ? '<span class="fact">Подтверждено</span>' : ""}</div>
