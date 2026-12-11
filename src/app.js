@@ -149,7 +149,7 @@ function orgBadge(org, sm) {
   let h = 0; for (const ch of org || "?") h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return `<span class="org-b${sm ? " sm" : ""}" style="background:${BADGE[h % BADGE.length]}" aria-hidden="true">${esc(initials(org))}</span>`;
 }
-const LOGO = `<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#c9a24b"/><circle cx="24" cy="24" r="16" fill="none" stroke="#12104a" stroke-opacity=".35" stroke-width="1.2"/><circle cx="24" cy="24" r="10.5" fill="none" stroke="#12104a" stroke-opacity=".35" stroke-width="1.2"/><path d="M16 33V15l16 18V15" fill="none" stroke="#12104a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="11" r="2.6" fill="#12104a"/></svg>`;
+const LOGO = `<img src="assets/nso-logo.png" alt="НСО Финансового факультета" width="46" height="42">`;
 
 /* ───── разметка карточек ───── */
 function facts(x) {
