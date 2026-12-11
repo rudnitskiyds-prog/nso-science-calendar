@@ -5,24 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>НСО · Научный календарь</title>
 <meta name="description" content="Научный календарь для студентов: конференции и конкурсы с дедлайнами, календарь, трекер заявок и портфолио.">
-<meta name="theme-color" content="#0c0b58">
+<meta name="theme-color" content="#1B1E55">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="src/styles.css">
-<link rel="stylesheet" href="src/royal.css">
-<script>try{var t=localStorage.getItem("nsoc-theme");if(!t)t="dark";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="src/nso.css">
+<script>document.documentElement.dataset.theme="dark"</script>
 </head>
 <body>
 <div class="app">
   <aside class="side" aria-label="Навигация">
-    <div class="brand"><div class="logo"></div><div><b>Научный календарь</b><span>конференции · конкурсы</span></div></div>
+    <div class="brand"><div class="logo"><img src="assets/nso-logo.png" alt="НСО Финансового факультета"></div><div><b>Научный календарь</b><span>НСО Финансового факультета</span></div></div>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot">
       <div class="side-card" id="sideCard"></div>
       <div class="side-row">
-        <button class="ghost" id="themeBtn" aria-label="Сменить тему"></button>
         <button class="ghost" id="helpBtn" aria-label="Горячие клавиши">?&nbsp;Клавиши</button>
       </div>
     </div>

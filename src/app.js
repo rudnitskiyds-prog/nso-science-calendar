@@ -136,7 +136,6 @@ function filtered(opts = {}) {
 }
 
 /* ───── бейджи организаций (монограммы, не настоящие логотипы) ───── */
-const BADGE = ["#24208a","#7a5a12","#0f6b5c","#8a2f6a","#1c5f9a","#a14a1b","#4b3aa8","#3d6b1f"];
 function initials(org) {
   org = (org || "").replace(/[«»"“”]/g, "").trim();
   if (!org) return "?";
@@ -147,9 +146,8 @@ function initials(org) {
 }
 function orgBadge(org, sm) {
   let h = 0; for (const ch of org || "?") h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return `<span class="org-b${sm ? " sm" : ""}" style="background:${BADGE[h % BADGE.length]}" aria-hidden="true">${esc(initials(org))}</span>`;
+  return `<span class="org-b${sm ? " sm" : ""}" aria-hidden="true">${esc(initials(org))}</span>`;
 }
-const LOGO = `<img src="assets/nso-logo.png" alt="НСО Финансового факультета" width="46" height="42">`;
 
 /* ───── разметка карточек ───── */
 function facts(x) {
@@ -328,12 +326,9 @@ function renderChrome() {
   const cnt = {feed: open.length, me: Object.keys(matches).length || "", tracker: Object.keys(tracker).length || "", portfolio: ""};
   $("nav").innerHTML = VIEWS.map(v => `<a href="#/${v.id}" ${ui.view === v.id ? 'aria-current="page"' : ""}>${ic(v.icon)}${v.name}${cnt[v.id] ? `<span class="n${v.id === "feed" && hot ? " hot" : ""}">${cnt[v.id]}</span>` : ""}</a>`).join("");
   $("tabbar").innerHTML = VIEWS.map(v => `<a href="#/${v.id}" ${ui.view === v.id ? 'aria-current="page"' : ""}>${ic(v.icon)}${v.name === "Под мою тему" ? "Мне" : v.name}</a>`).join("");
-  document.querySelector(".logo").innerHTML = LOGO;
   $("todayChip").innerHTML = `Сегодня <b>${TODAY.getDate()} ${MONTHS_G[TODAY.getMonth()]}</b>`;
   const up = DATA.meta.updatedAt ? new Date(DATA.meta.updatedAt) : null;
   $("sideCard").innerHTML = `<b>${EV.length} мероприятий</b><br>${open.length} с открытым приёмом.<br>Данные от ${up ? `${up.getDate()} ${MONTHS_G[up.getMonth()]} ${up.getFullYear()}` : "—"}. Сроки сверяйте по ссылке организатора.`;
-  const dark = document.documentElement.dataset.theme === "dark";
-  $("themeBtn").innerHTML = (dark ? I.sun : I.moon) + (dark ? "Светлая" : "Тёмная");
 }
 
 /* ───── карточка мероприятия ───── */
@@ -459,7 +454,7 @@ function doExport(k) {
 let pal = null;
 function openPalette() {
   if (pal) return;
-  const cmds = [...VIEWS.map(v => ({g: "Перейти", t: v.name, run: () => go(v.id)})), {g: "Действия", t: "Сменить тему", run: toggleTheme}, {g: "Действия", t: "Показать только горящие (≤ 7 дней)", run: () => { ui.view = "feed"; ui.scope = "open"; ui.sort = "deadline"; go("feed"); }}];
+  const cmds = [...VIEWS.map(v => ({g: "Перейти", t: v.name, run: () => go(v.id)})), {g: "Действия", t: "Показать только горящие (≤ 7 дней)", run: () => { ui.view = "feed"; ui.scope = "open"; ui.sort = "deadline"; go("feed"); }}];
   pal = {sel: 0, items: []};
   $("palHost").innerHTML = `<div class="pal" id="pal"><div class="pal-b" role="dialog" aria-label="Поиск"><input id="palIn" placeholder="Название, вуз, город или команда…" autocomplete="off"><ul id="palList" role="listbox"></ul></div></div>`;
   const input = $("palIn");
@@ -484,7 +479,6 @@ function openPalette() {
   upd(); input.focus();
 }
 function closePalette() { pal = null; $("palHost").innerHTML = ""; }
-function toggleTheme() { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; lsSet("theme", t); try { localStorage.setItem("nsoc-theme", t); } catch {} renderChrome(); }
 
 /* ───── навигация ───── */
 function go(v) { ui.view = v; saveUI(); if (location.hash !== "#/" + v) history.pushState(null, "", "#/" + v); closeDrawerQuiet(); render(); window.scrollTo(0, 0); }
@@ -518,7 +512,6 @@ document.addEventListener("click", e => {
   if (c("#shareBtn")) return copy(location.origin + location.pathname + "#/e/" + openId);
   if (c("#dlIcs")) return download("nso-event.ics", "text/calendar", ics([byId(openId)]));
   if (c("#searchBtn")) return openPalette();
-  if (c("#themeBtn")) return toggleTheme();
   if (c("#helpBtn")) return toast("⌘K / Ctrl+K или / — поиск · Esc — закрыть · 1–6 — разделы");
   if (c("#exportBtn")) return exportMenu();
   if ((el = c("[data-exp]"))) return doExport(el.dataset.exp);
