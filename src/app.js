@@ -23,7 +23,8 @@ const VIEWS = [
   {id:"calendar",name:"Календарь",icon:"M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 2v4M16 2v4"},
   {id:"me",name:"Под мою тему",icon:"m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"},
   {id:"tracker",name:"Трекер",icon:"M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"},
-  {id:"portfolio",name:"Портфолио",icon:"M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 6V4h6v2M3 13h18"}
+  {id:"portfolio",name:"Портфолио",icon:"M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 6V4h6v2M3 13h18"},
+  {id:"sources",name:"Источники",icon:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"}
 ];
 const ic = d => `<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const I = {
@@ -283,10 +284,27 @@ function renderPortfolio() {
     : `<div class="card empty"><b>Пока пусто</b>Отметьте мероприятие статусом «Выступил» или добавьте участие вручную.</div>`}`;
 }
 
+let SRC = null, INBOX = null;
+async function loadSources() {
+  try { SRC = await (await fetch("data/sources.json")).json(); } catch { SRC = []; }
+  try { INBOX = await (await fetch("data/inbox.json")).json(); } catch { INBOX = {items: [], fetchedAt: null}; }
+  if (ui.view === "sources") render();
+}
+function renderSources() {
+  if (!SRC) { view.innerHTML = '<div class="empty">Загружаю источники…</div>'; loadSources(); return; }
+  const items = INBOX.items || [], name = id => SRC.find(x => x.id === id)?.name || id;
+  view.innerHTML = `<div class="head-row"><div><div class="eyebrow">Откуда данные</div><h1 class="h1">Источники</h1>
+    <p class="lead">Сайты и рассылки, которые мы отслеживаем. Скрипт собирает находки во «входящие» — в календарь они попадают только после проверки.</p></div></div>
+  <div class="stats"><div class="card stat gold"><b>${SRC.length}</b><span>источников</span></div><div class="card stat"><b>${SRC.filter(x => x.status === "работает").length}</b><span>читаются скриптом</span></div><div class="card stat"><b>${SRC.filter(x => x.origin === "новый").length}</b><span>добавлено сейчас</span></div><div class="card stat"><b>${items.length}</b><span>находок во входящих</span></div></div>
+  <div class="list">${SRC.map(x => `<div class="card pf-item"><div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap"><b>${esc(x.name)}</b><span class="st-pill">${esc(x.kind)}${x.origin === "новый" ? " · новый" : ""}</span></div>
+    <div class="o">${esc(x.scope)}</div><div class="rw" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="fact ${x.status === "работает" ? "good" : "hold"}">${esc(x.status)}</span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Открыть ↗</a>` : ""}</div></div>`).join("")}</div>
+  <div class="month"><h2>Входящие находки</h2><span>${INBOX.fetchedAt ? "собрано " + esc(INBOX.fetchedAt.slice(0, 10)) : ""}</span></div>
+  ${items.length ? `<div class="list">${items.slice(0, 60).map(i => `<a class="card pf-item" style="text-decoration:none;color:inherit" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(i.title)}</b><div class="o">${esc(name(i.source))}${i.datesNearby?.length ? " · даты рядом: " + i.datesNearby.slice(0, 3).map(fmtD).join(", ") : ""}</div></a>`).join("")}</div>` : '<div class="card empty"><b>Пока пусто</b>Запустите <code>python3 scripts/fetch_sources.py</code>.</div>'}`;
+}
 function render() {
   const v = ui.view;
   document.title = (VIEWS.find(x => x.id === v)?.name || "") + " · НСО Научный календарь";
-  ({feed: renderFeed, calendar: renderCalendar, me: renderMe, tracker: renderTracker, portfolio: renderPortfolio}[v] || renderFeed)();
+  ({sources: renderSources, feed: renderFeed, calendar: renderCalendar, me: renderMe, tracker: renderTracker, portfolio: renderPortfolio}[v] || renderFeed)();
   renderChrome();
 }
 function renderChrome() {
@@ -519,7 +537,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Enter" && document.activeElement?.classList.contains("row")) return openDrawer(document.activeElement.dataset.open);
   if (typing || pal || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "/") { e.preventDefault(); openPalette(); }
-  else if (/^[1-5]$/.test(e.key)) go(VIEWS[+e.key - 1].id);
+  else if (/^[1-6]$/.test(e.key)) go(VIEWS[+e.key - 1].id);
   else if (openId && e.key === "ArrowRight" || openId && e.key === "ArrowLeft") {}
 });
 /* drag & drop трекера */
