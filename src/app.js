@@ -20,6 +20,7 @@ const STEPS = [["abstract","Подготовить тезисы / статью"]
 const RESULTS = ["Участник","Сертификат участника","Диплом I степени","Диплом II степени","Диплом III степени","Лауреат","Победитель","Благодарность / спецприз"];
 const VIEWS = [
   {id:"feed",name:"Главная",icon:"M4 6h16M4 12h16M4 18h10"},
+  {id:"opps",name:"Возможности",icon:"M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.6-.8z"},
   {id:"calendar",name:"Календарь",icon:"M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 2v4M16 2v4"},
   {id:"me",name:"Подбор",icon:"m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"},
   {id:"tracker",name:"Заявки",icon:"M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"},
@@ -227,7 +228,7 @@ function renderFeed() {
     <div class="hero2-l"><div class="eyebrow">${TODAY.getDate()} ${MONTHS_G[TODAY.getMonth()]} · ${["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"][TODAY.getDay()]}</div>
       <h1 class="h1">Научный календарь</h1>
       <p class="lead">Только площадки, где можно выступить с докладом: найдите свою, отметьте заявку и не пропустите срок.</p>
-      <div class="hero2-k"><span><b>${open.length}</b> открыт приём</span><span><b>${Object.keys(tracker).length}</b> в заявках</span>${Object.keys(matches).length ? `<span><b>${Object.keys(matches).filter(id => byId(id)?.open).length}</b> под вашу тему</span>` : `<a href="#/me">подобрать под тему →</a>`}</div></div>
+      <div class="hero2-k"><span><b>${open.length}</b> открыт приём</span><span><b>${Object.keys(tracker).length}</b> в заявках</span>${Object.keys(matches).length ? `<span><b>${Object.keys(matches).filter(id => byId(id)?.open).length}</b> под вашу тему</span>` : `<a href="#/me">подобрать под тему →</a>`}<a href="#/opps">гранты и стипендии →</a><a href="#/sources">источники данных →</a></div></div>
     ${next ? `<aside class="next" aria-label="Ближайший дедлайн"><div class="next-h">Ближайший дедлайн</div>${dateBlock(next)}
       <h2 class="next-t">${esc(next.title)}</h2><div class="o">${esc(next.org || next.city || "")}</div>
       <div class="next-a"><button class="btn pri sm" data-open="${esc(next.id)}">Открыть</button><button class="btn sm" data-mark="${esc(next.id)}">${tracker[next.id] ? "✓ В заявках" : "+ В заявки"}</button></div></aside>` : ""}
@@ -349,14 +350,14 @@ function renderSources() {
 function render() {
   const v = ui.view;
   document.title = (VIEWS.find(x => x.id === v)?.name || "") + " · НСО Научный календарь";
-  ({sources: renderSources, feed: renderFeed, calendar: renderCalendar, me: renderMe, tracker: renderTracker, portfolio: renderPortfolio}[v] || renderFeed)();
+  ({sources: renderSources, feed: renderFeed, calendar: renderCalendar, opps: () => renderOpps(), me: renderMe, tracker: renderTracker, portfolio: renderPortfolio}[v] || renderFeed)();
   renderChrome();
 }
 function renderChrome() {
   const open = EV.filter(x => x.open), hot = open.filter(x => x.left <= 7 && !x.deadlineApprox).length;
   const cnt = {feed: open.length, me: Object.keys(matches).length || "", tracker: Object.keys(tracker).length || "", portfolio: ""};
   $("nav").innerHTML = VIEWS.map(v => `<a href="#/${v.id}" ${ui.view === v.id ? 'aria-current="page"' : ""}>${ic(v.icon)}${v.name}${cnt[v.id] ? `<span class="n${v.id === "feed" && hot ? " hot" : ""}">${cnt[v.id]}</span>` : ""}</a>`).join("");
-  $("tabbar").innerHTML = VIEWS.map(v => `<a href="#/${v.id}" ${ui.view === v.id ? 'aria-current="page"' : ""}>${ic(v.icon)}${v.name}</a>`).join("");
+  $("tabbar").innerHTML = VIEWS.filter(v => v.id !== "sources").map(v => `<a href="#/${v.id}" ${ui.view === v.id ? 'aria-current="page"' : ""}>${ic(v.icon)}${v.name}</a>`).join("");
   $("todayChip").innerHTML = `Сегодня <b>${TODAY.getDate()} ${MONTHS_G[TODAY.getMonth()]}</b>`;
   const up = DATA.meta.updatedAt ? new Date(DATA.meta.updatedAt) : null;
   $("sideCard").innerHTML = `<b>${EV.length} мероприятий</b><br>${open.length} с открытым приёмом.<br>Данные от ${up ? `${up.getDate()} ${MONTHS_G[up.getMonth()]} ${up.getFullYear()}` : "—"}. Сроки сверяйте по ссылке организатора.`;
@@ -578,7 +579,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Enter" && document.activeElement?.classList.contains("row")) return openDrawer(document.activeElement.dataset.open);
   if (typing || pal || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "/") { e.preventDefault(); openPalette(); }
-  else if (/^[1-6]$/.test(e.key)) go(VIEWS[+e.key - 1].id);
+  else if (/^[1-7]$/.test(e.key)) go(VIEWS[+e.key - 1].id);
   else if (openId && e.key === "ArrowRight" || openId && e.key === "ArrowLeft") {}
 });
 /* drag & drop трекера */
@@ -592,6 +593,130 @@ document.addEventListener("drop", e => { const c = e.target.closest?.("[data-col
 computeMatches();
 const h0 = location.hash.replace(/^#\/?/, "");
 if (!h0 && ui.view) history.replaceState(null, "", "#/" + ui.view);
+/* Календарь возможностей: гранты, стипендии, форумы, школы, конкурсы (дополняет научный календарь) */
+const OP = window.__OPPS__ || {items: []};
+const OCATS = ["Грант", "Стипендия", "Форум", "Школа и программа", "Конкурс и премия", "Кейс чемпионат"];
+const OPERIOD = Array.from({length: 12}, (_, i) => { const m = (8 + i) % 12; return {m, y: m >= 8 ? 2026 : 2027}; });  // сен 2026 … авг 2027
+let ofav = ls("opps-fav", {});
+let oui = Object.assign({cat: "", month: -1, q: "", hideClosed: true, hideNo: true, high: false, confirmed: false, fav: false}, ls("opps-ui", {}));
+const oSave = () => { lsSet("opps-ui", oui); lsSet("opps-fav", ofav); };
+const oState = x => x.deadline ? (pd(x.deadline) >= TODAY ? "open" : "closed") : "soon";
+const oLeft = x => x.deadline ? diff(pd(x.deadline)) : null;
+const oMonth = x => x.deadline ? pd(x.deadline).getMonth() : (x.months && x.months[0] != null ? x.months[0] - 1 : -1);
+const oOrder = x => { const m = oMonth(x); return m < 0 ? 99 : (m + 4) % 12; };   // сен=0 … авг=11
+const oFit = x => ({"Подходит": "good", "Условно": "hold", "Не подходит": "bad"}[x.fit] || "hold");
+function oFiltered() {
+  const q = oui.q.trim().toLowerCase();
+  return OP.items.filter(x => {
+    if (oui.cat && x.category !== oui.cat) return false;
+    if (oui.hideClosed && oState(x) === "closed") return false;
+    if (oui.hideNo && x.fit === "Не подходит") return false;
+    if (oui.high && x.priority !== "Высокий") return false;
+    if (oui.confirmed && x.status !== "Подтверждено 2026/27") return false;
+    if (oui.fav && !ofav[x.id]) return false;
+    if (oui.month >= 0 && oMonth(x) !== oui.month) return false;
+    if (q && !(x.name + " " + x.organizer + " " + x.description + " " + (x.benefits || "")).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+function oTile(x) {
+  const st = oState(x);
+  if (x.deadline) { const d = pd(x.deadline), n = oLeft(x); const cls = st === "closed" ? "" : n <= 3 ? "soon" : n <= 10 ? "warn" : "";
+    return `<div class="dt ${cls}"><div class="d">${d.getDate()}</div><div class="m">${MSHORT[d.getMonth()]}</div><div class="l">${st === "closed" ? "закрыто" : cdShort(n)}</div></div>`; }
+  const m = oMonth(x);
+  return `<div class="dt none"><div class="d" style="font-size:30px">${m >= 0 ? MSHORT[m] : "—"}</div><div class="m">ожидается</div><div class="l">срок не объявлен</div></div>`;
+}
+function oCard(x) {
+  const st = oState(x), n = oLeft(x);
+  return `<article class="c2${st === "closed" ? " past" : ""}${st === "open" && n <= 3 ? " hot" : ""}" data-opp="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.name)}">
+    <div class="c2-top">${oTile(x)}<div class="c2-meta"><span class="c2-kind">${esc(x.category)}</span>
+      <span class="c2-date">${x.deadline ? "приём до " + fmtD(x.deadline) : esc(x.status)}</span></div></div>
+    <h3 class="c2-t">${esc(x.name)}</h3><div class="o">${esc(x.organizer)}</div>
+    ${x.amount ? `<div class="c2-when">${esc(x.amount)}</div>` : x.benefits ? `<div class="c2-when">${esc(x.benefits)}</div>` : ""}
+    <div class="facts"><span class="fact ${oFit(x)}">${esc(x.fit)}</span>${x.priority === "Высокий" ? '<span class="fact good">Высокий приоритет</span>' : ""}${x.status === "Подтверждено 2026/27" ? '<span class="fact">Подтверждено</span>' : ""}</div>
+    <div class="c2-foot"><span></span><button class="add${ofav[x.id] ? " on" : ""}" data-ofav="${esc(x.id)}" aria-pressed="${!!ofav[x.id]}">${ofav[x.id] ? "★ В избранном" : "☆ Сохранить"}</button></div></article>`;
+}
+function renderOpps() {
+  const all = OP.items, list = oFiltered();
+  const openN = all.filter(x => oState(x) === "open").length, soonN = all.filter(x => oState(x) === "soon").length, goodN = all.filter(x => x.fit === "Подходит" && oState(x) !== "closed").length;
+  const groups = [];
+  const put = (k, x) => { let g = groups.find(g => g.k === k); if (!g) { g = {k, items: []}; groups.push(g); } g.items.push(x); };
+  list.slice().sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999")).forEach(x => {
+    const s = oState(x);
+    if (s === "open") put(oLeft(x) <= 7 ? "В ближайшие 7 дней" : oLeft(x) <= 30 ? "В течение месяца" : "Позже", x);
+    else if (s === "closed") put("Закрыто", x); else put("Срок пока не объявлен — ориентир по прошлому сезону", x);
+  });
+  const order = ["В ближайшие 7 дней", "В течение месяца", "Позже", "Срок пока не объявлен — ориентир по прошлому сезону", "Закрыто"];
+  groups.sort((a, b) => order.indexOf(a.k) - order.indexOf(b.k));
+  groups.forEach(g => g.items.sort((a, b) => g.k.startsWith("Срок") ? oOrder(a) - oOrder(b) : 0));
+  const base = all.filter(x => (!oui.cat || x.category === oui.cat));
+  const cntM = i => base.filter(x => oMonth(x) === OPERIOD[i].m && !(oui.hideClosed && oState(x) === "closed") && !(oui.hideNo && x.fit === "Не подходит")).length;
+  const maxM = Math.max(1, ...OPERIOD.map((_, i) => cntM(i)));
+  const curM = TODAY.getMonth();
+  const rad = (v, l, n) => `<label class="ck"><input type="radio" name="ocat" data-ocat="${esc(v)}"${oui.cat === v ? " checked" : ""}><span>${l}</span><em>${n}</em></label>`;
+  const chk = (k, l) => `<label class="ck"><input type="checkbox" data-oflag="${k}"${oui[k] ? " checked" : ""}><span>${l}</span></label>`;
+  const active = (oui.cat ? 1 : 0) + (oui.month >= 0 ? 1 : 0) + (oui.q ? 1 : 0) + ["high", "confirmed", "fav"].filter(k => oui[k]).length;
+  view.innerHTML = `
+  <section class="hero2"><div class="hero2-l"><div class="eyebrow">Сентябрь 2026 — август 2027</div><h1 class="h1">Календарь возможностей</h1>
+    <p class="lead">Гранты, стипендии, форумы, школы и конкурсы на весь учебный год: что открыто сейчас и когда ждать следующий приём.</p>
+    <div class="hero2-k"><span><b>${openN}</b> открыто</span><span><b>${soonN}</b> ждём объявления</span><span><b>${goodN}</b> точно подходят</span><span><b>${Object.keys(ofav).length}</b> в избранном</span></div></div></section>
+  <div class="mstrip" role="group" aria-label="Месяцы">${OPERIOD.map((p, i) => `<button class="mon${oui.month === p.m ? " on" : ""}${p.m === curM && p.y === TODAY.getFullYear() ? " now" : ""}" data-omon="${p.m}" aria-pressed="${oui.month === p.m}"><span>${MSHORT[p.m]}</span><i style="--h:${Math.round(cntM(i) / maxM * 100)}%"></i><b>${cntM(i)}</b></button>`).join("")}</div>
+  <div class="feed-layout">
+    <details class="fpanel"${innerWidth > 980 || fpOpen ? " open" : ""}><summary>Фильтры${active ? ` <b>${active}</b>` : ""}</summary>
+      <div class="fp-g"><h4>Поиск</h4><input class="sel" id="oQ" type="search" placeholder="Название, организатор…" value="${esc(oui.q)}"></div>
+      <div class="fp-g"><h4>Тип</h4>${rad("", "Все", all.length)}${OCATS.map(c => rad(c, c, all.filter(x => x.category === c).length)).join("")}</div>
+      <div class="fp-g"><h4>Показывать</h4>${chk("hideClosed", "Скрыть закрытые")}${chk("hideNo", "Скрыть «не подходит»")}${chk("high", "Только высокий приоритет")}${chk("confirmed", "Только подтверждённые")}${chk("fav", "Только избранное")}</div>
+      ${active ? '<button class="btn sm" id="oReset">Сбросить</button>' : ""}
+    </details>
+    <div class="feed-main"><div class="toolbar"><div class="count"><b>${list.length}</b> ${plural(list.length, "возможность", "возможности", "возможностей")}</div>
+      <span class="hint">Проверено ${fmtDY(OP.checked)} · данные обновлены ${fmtDY(OP.updated)}</span></div>
+      ${list.length ? groups.map(g => `<section class="grp"><h2 class="grp-h">${g.k}<span>${g.items.length}</span></h2><div class="cards">${g.items.map(oCard).join("")}</div></section>`).join("")
+        : `<div class="empty"><b>Ничего не найдено</b>Снимите часть фильтров.<br><br><button class="btn pri" id="oReset2">Сбросить</button></div>`}
+    </div></div>`;
+}
+function openOpp(id) {
+  const x = OP.items.find(o => o.id === id); if (!x) return;
+  lastFocus = document.activeElement; openId = "opp:" + id;
+  const st = oState(x), n = oLeft(x);
+  const srcs = [x.sourceUrl && [x.sourceTitle || "Официальный источник", x.sourceUrl], ...(x.additionalSources || []).map(s => typeof s === "string" ? [s, s] : [s.title || s.url, s.url])].filter(Boolean);
+  $("drawer").innerHTML = `
+  <div class="dr-head"><button class="dr-x" id="drX" aria-label="Закрыть">${I.x}</button><span class="tag">${esc(x.category)}</span><span class="tag" style="background:#fff">${esc(x.fit)}</span>
+    <h2 id="drTitle">${esc(x.name)}</h2><div class="o">${esc(x.organizer)}</div></div>
+  <div class="dr-body">
+    <div class="cd-big${st === "open" && n <= 3 ? " soon" : st === "closed" ? " past" : ""}"><b>${x.deadline ? (st === "closed" ? "✕" : n) : "≈"}</b><div><b style="font-size:15px">${x.deadline ? (st === "closed" ? "приём завершён" : "до конца приёма " + cdShort(n)) : esc(x.status)}</b><br><span>${esc(x.dateLabel || "")}</span></div></div>
+    <p style="margin:0">${esc(x.description)}</p>
+    <div class="kv">
+      <div><small>Кто подаёт</small><span>${esc(x.applicant)}</span></div>
+      <div><small>Приоритет</small><span>${esc(x.priority)}</span></div>
+      ${x.amount ? `<div class="wide"><small>Сумма</small><span>${esc(x.amount)}</span></div>` : ""}
+      ${x.benefits ? `<div class="wide"><small>Что даёт</small><span>${esc(x.benefits)}</span></div>` : ""}
+      <div class="wide"><small>Требования</small><span>${esc(x.eligibility)}</span></div>
+      <div class="wide"><small>Вам подходит?</small><span>${esc(x.reason)}</span></div>
+      ${x.actions ? `<div class="wide"><small>Что сделать</small><span>${esc(x.actions)}</span></div>` : ""}
+    </div>
+    <div class="trust">${I.link}<div>Основа данных — сезон ${esc(x.basisYear)}, проверено ${fmtDY(x.checked)}. Перед подачей сверьте сроки по ссылке.</div></div>
+    <div class="dr-foot">${srcs.map((s, i) => `<a class="btn${i ? "" : " pri"}" href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${i ? "" : I.ext}${i ? "Ещё источник" : "Первоисточник"}</a>`).join("")}
+      <button class="btn" data-ofav="${esc(x.id)}">${ofav[x.id] ? "★ В избранном" : "☆ Сохранить"}</button></div>
+  </div>`;
+  $("drawer").classList.add("on"); $("drawer").setAttribute("aria-hidden", "false"); $("scrim").classList.add("on");
+  document.body.style.overflow = "hidden"; setTimeout(() => $("drX")?.focus(), 30);
+}
+document.addEventListener("click", e => {
+  const c = s => e.target.closest(s); let el;
+  if ((el = c("[data-ofav]"))) { e.stopPropagation(); const id = el.dataset.ofav; ofav[id] ? delete ofav[id] : (ofav[id] = 1); oSave(); toast(ofav[id] ? "Сохранено в избранное" : "Убрано из избранного");
+    const sc = window.scrollY; const wasOpen = openId === "opp:" + id; if (ui.view === "opps") renderOpps(); if (wasOpen) openOpp(id); window.scrollTo(0, sc); return; }
+  if ((el = c("[data-opp]"))) { openOpp(el.dataset.opp); return; }
+  if ((el = c("[data-omon]"))) { const m = +el.dataset.omon; oui.month = oui.month === m ? -1 : m; oSave(); renderOpps(); return; }
+  if (c("#oReset") || c("#oReset2")) { Object.assign(oui, {cat: "", month: -1, q: "", high: false, confirmed: false, fav: false}); oSave(); renderOpps(); }
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.ocat !== undefined) { oui.cat = t.dataset.ocat; oSave(); renderOpps(); }
+  else if (t.dataset.oflag) { oui[t.dataset.oflag] = t.checked; oSave(); renderOpps(); }
+});
+document.addEventListener("input", e => { if (e.target.id === "oQ") { oui.q = e.target.value; oSave(); const p = e.target.selectionStart; renderOpps(); const n = $("oQ"); n.focus(); n.setSelectionRange(p, p); } });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && document.activeElement?.dataset?.opp) openOpp(document.activeElement.dataset.opp); });
+
 route();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http") && false) navigator.serviceWorker.register("sw.js");
 })();

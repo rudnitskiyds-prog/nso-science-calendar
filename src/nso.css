@@ -338,3 +338,16 @@ html,body{max-width:100%;overflow-x:clip}
 @media (max-width:560px){.c2-top .dt{width:72px}.c2-top .dt .d{font-size:40px}}
 @media (max-width:980px){.feed-layout{grid-template-columns:minmax(0,1fr)}.hero2{grid-template-columns:minmax(0,1fr)}.feed-main,.fpanel,.cards{min-width:0;max-width:100%}}
 @media (max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.toolbar{flex-wrap:wrap}.toolbar .sel{flex:1;min-width:0}}
+
+/* ═════ Календарь возможностей ═════ */
+.mstrip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:0 0 22px}
+.mon{position:relative;display:grid;grid-template-rows:auto 44px auto;justify-items:center;gap:4px;padding:8px 2px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;cursor:pointer;min-height:40px}
+.mon span{font:600 13px var(--display);letter-spacing:.12em;text-transform:uppercase}
+.mon i{align-self:end;width:60%;height:var(--h);min-height:3px;background:rgba(199,162,83,.55);border-radius:4px 4px 0 0}
+.mon b{font-size:12px;font-weight:700;color:var(--gold)}
+.mon:hover{border-color:var(--gold)}
+.mon.now{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.mon.on{background:var(--gold);color:var(--navy)}.mon.on i{background:var(--navy)}.mon.on b{color:var(--navy)}
+.mon:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.toolbar .hint{font-size:12.5px;color:rgba(255,255,255,.6)}
+@media (max-width:700px){.mstrip{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:none}.mon{flex:0 0 58px}}
