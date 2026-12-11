@@ -1,16 +1,131 @@
 [
- {"id":"confhub","name":"Ломоносов (confhub.ru)","url":"https://confhub.ru/rus/event/search?sp_event_event_search%5BregistrationStatus%5D=1","kind":"Агрегатор","scope":"Открытая регистрация, вся Россия","status":"работает","origin":"исходный"},
- {"id":"sibupk","name":"СибУПК — информационные письма","url":"https://www.sibupk.su/science/neworg/confer/","kind":"Письма вузов","scope":"Рассылки вузов, PDF-письма","status":"работает","origin":"исходный"},
- {"id":"hse","name":"ВШЭ — студенческая наука","url":"https://studscience.hse.ru/external_activity","kind":"Вуз","scope":"Внешние активности для студентов","status":"работает","origin":"исходный"},
- {"id":"hub","name":"Ещё успеваешь (conferences-hub.com)","url":"https://conferences-hub.com/","kind":"Агрегатор","scope":"Конференции с дедлайнами","status":"работает","origin":"исходный"},
- {"id":"fa","name":"Финансовый университет — наука","url":"https://www.fa.ru/science/","kind":"Вуз","scope":"Мероприятия НСО и кафедр","status":"работает","origin":"новый"},
- {"id":"ranepa","name":"РАНХиГС — наука","url":"https://www.ranepa.ru/nauka/","kind":"Вуз","scope":"Госуправление, экономика, право","status":"работает","origin":"новый"},
- {"id":"rscf","name":"Российский научный фонд — конкурсы","url":"https://www.rscf.ru/contests/","kind":"Фонд","scope":"Гранты и конкурсы для молодых учёных","status":"работает","origin":"новый"},
- {"id":"rsv","name":"«Россия — страна возможностей»","url":"https://rsv.ru/","kind":"Платформа","scope":"Конкурсы, олимпиады, форумы для студентов","status":"работает","origin":"новый"},
- {"id":"sciconf","name":"scientific-conference.com","url":"https://scientific-conference.com/","kind":"Агрегатор","scope":"Конференции России и СНГ","status":"работает","origin":"новый"},
- {"id":"wikicfp","name":"WikiCFP","url":"http://wikicfp.com/cfp/","kind":"Международный","scope":"Call for Papers по экономике, праву, соцнаукам","status":"работает","origin":"новый"},
- {"id":"alerts","name":"Conference Alerts","url":"https://conferencealerts.com/","kind":"Международный","scope":"Зарубежные конференции с онлайн-участием","status":"работает","origin":"новый"},
- {"id":"elibrary","name":"eLIBRARY.ru — конференции","url":"https://www.elibrary.ru/conferences.asp","kind":"Библиотека","scope":"Календарь конференций РИНЦ","status":"нужен вход","origin":"новый"},
- {"id":"msu","name":"Экономфак МГУ — наука","url":"https://econ.msu.ru/science/","kind":"Вуз","scope":"Студенческие конференции МГУ","status":"недоступен при проверке","origin":"новый"},
- {"id":"mail","name":"Ваша почта и рассылки","url":"","kind":"Письма","scope":"Пересланные информационные письма — добавляются вручную в data/inbox.json","status":"вручную","origin":"новый"}
+ {
+  "id": "confhub",
+  "name": "Ломоносов (confhub.ru)",
+  "url": "https://confhub.ru/rus/event/search?sp_event_event_search%5BregistrationStatus%5D=1",
+  "kind": "Агрегатор",
+  "scope": "Открытая регистрация, вся Россия",
+  "status": "работает",
+  "origin": "исходный",
+  "parser": "свой адаптер"
+ },
+ {
+  "id": "sibupk",
+  "name": "СибУПК — информационные письма",
+  "url": "https://www.sibupk.su/science/neworg/confer/",
+  "kind": "Письма вузов",
+  "scope": "Рассылки вузов, PDF-письма",
+  "status": "работает",
+  "origin": "исходный",
+  "parser": "свой адаптер"
+ },
+ {
+  "id": "hse",
+  "name": "ВШЭ — студенческая наука",
+  "url": "https://studscience.hse.ru/external_activity",
+  "kind": "Вуз",
+  "scope": "Внешние активности для студентов",
+  "status": "работает",
+  "origin": "исходный"
+ },
+ {
+  "id": "hub",
+  "name": "Ещё успеваешь (conferences-hub.com)",
+  "url": "https://conferences-hub.com/",
+  "kind": "Агрегатор",
+  "scope": "Конференции с дедлайнами",
+  "status": "работает",
+  "origin": "исходный",
+  "parser": "свой адаптер"
+ },
+ {
+  "id": "fa",
+  "name": "Финансовый университет — наука",
+  "url": "https://www.fa.ru/science/",
+  "kind": "Вуз",
+  "scope": "Мероприятия НСО и кафедр",
+  "status": "нет страницы со списком событий",
+  "origin": "новый"
+ },
+ {
+  "id": "ranepa",
+  "name": "РАНХиГС — наука",
+  "url": "https://www.ranepa.ru/nauka/",
+  "kind": "Вуз",
+  "scope": "Госуправление, экономика, право",
+  "status": "работает",
+  "origin": "новый"
+ },
+ {
+  "id": "rscf",
+  "name": "Российский научный фонд — конкурсы",
+  "url": "https://www.rscf.ru/contests/",
+  "kind": "Фонд",
+  "scope": "Гранты и конкурсы для молодых учёных",
+  "status": "работает",
+  "origin": "новый"
+ },
+ {
+  "id": "rsv",
+  "name": "«Россия — страна возможностей»",
+  "url": "https://rsv.ru/",
+  "kind": "Платформа",
+  "scope": "Конкурсы, олимпиады, форумы для студентов",
+  "status": "нужен браузерный рендеринг",
+  "origin": "новый"
+ },
+ {
+  "id": "sciconf",
+  "name": "scientific-conference.com",
+  "url": "https://scientific-conference.com/",
+  "kind": "Агрегатор",
+  "scope": "Конференции России и СНГ",
+  "status": "работает",
+  "origin": "новый"
+ },
+ {
+  "id": "wikicfp",
+  "name": "WikiCFP",
+  "url": "http://wikicfp.com/cfp/",
+  "kind": "Международный",
+  "scope": "Call for Papers по экономике, праву, соцнаукам",
+  "status": "нужен отдельный разбор",
+  "origin": "новый"
+ },
+ {
+  "id": "alerts",
+  "name": "Conference Alerts",
+  "url": "https://conferencealerts.com/",
+  "kind": "Международный",
+  "scope": "Зарубежные конференции с онлайн-участием",
+  "status": "работает",
+  "origin": "новый"
+ },
+ {
+  "id": "elibrary",
+  "name": "eLIBRARY.ru — конференции",
+  "url": "https://www.elibrary.ru/conferences.asp",
+  "kind": "Библиотека",
+  "scope": "Календарь конференций РИНЦ",
+  "status": "нужен вход",
+  "origin": "новый"
+ },
+ {
+  "id": "msu",
+  "name": "Экономфак МГУ — наука",
+  "url": "https://econ.msu.ru/science/",
+  "kind": "Вуз",
+  "scope": "Студенческие конференции МГУ",
+  "status": "недоступен при проверке",
+  "origin": "новый"
+ },
+ {
+  "id": "mail",
+  "name": "Ваша почта и рассылки",
+  "url": "",
+  "kind": "Письма",
+  "scope": "Пересланные информационные письма — добавляются вручную в data/inbox.json",
+  "status": "вручную",
+  "origin": "новый"
+ }
 ]
