@@ -336,3 +336,5 @@ html,body{max-width:100%;overflow-x:clip}
 .c2-t{font-size:16.5px;font-weight:700}
 .c2.past .dt{box-shadow:none}
 @media (max-width:560px){.c2-top .dt{width:72px}.c2-top .dt .d{font-size:40px}}
+@media (max-width:980px){.feed-layout{grid-template-columns:minmax(0,1fr)}.hero2{grid-template-columns:minmax(0,1fr)}.feed-main,.fpanel,.cards{min-width:0;max-width:100%}}
+@media (max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.toolbar{flex-wrap:wrap}.toolbar .sel{flex:1;min-width:0}}

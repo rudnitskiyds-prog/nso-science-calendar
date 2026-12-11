@@ -199,6 +199,8 @@ function card2(x) {
       <button class="add${st ? " on" : ""}" data-mark="${esc(x.id)}" aria-pressed="${!!st}">${st ? "✓ В заявках" : "+ В заявки"}</button></div>
   </article>`;
 }
+let fpOpen = false;
+document.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("fpanel")) fpOpen = e.target.open; }, true);
 function renderFeed() {
   const open = EV.filter(x => x.open).sort((a, b) => a.left - b.left);
   const next = open.find(x => !x.deadlineApprox) || open[0];
@@ -231,7 +233,7 @@ function renderFeed() {
       <div class="next-a"><button class="btn pri sm" data-open="${esc(next.id)}">Открыть</button><button class="btn sm" data-mark="${esc(next.id)}">${tracker[next.id] ? "✓ В заявках" : "+ В заявки"}</button></div></aside>` : ""}
   </section>
   <div class="feed-layout">
-    <details class="fpanel"${innerWidth > 980 ? " open" : ""}><summary>Фильтры${active ? ` <b>${active}</b>` : ""}</summary>
+    <details class="fpanel"${innerWidth > 980 || fpOpen ? " open" : ""}><summary>Фильтры${active ? ` <b>${active}</b>` : ""}</summary>
       <div class="fp-g"><h4>Показать</h4>${[["open", "Приём открыт"], ["upcoming", "Скоро пройдут"], ["past", "Архив"], ["all", "Всё"]].map(([v, l]) => rad("scope", v, l, ui.scope, scopeN(v))).join("")}</div>
       <div class="fp-g"><h4>Для кого</h4>${chk("fit", "Для бакалавров")}${chk("fa", "Финансовый университет")}</div>
       <div class="fp-g"><h4>Условия</h4>${chk("free", "Без оргвзноса")}${chk("award", "Есть награда")}${chk("remote", "Дистанционно")}</div>
