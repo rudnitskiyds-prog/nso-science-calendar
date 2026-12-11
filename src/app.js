@@ -14,16 +14,16 @@ const L = {
   fee:{free:"Бесплатно",talk:"Доклад бесплатно, статья платно",unk:"Оргвзнос — уточнить"},
   aw:{both:"Сертификат и диплом",cert:"Сертификат",dipl:"Диплом лучшим",prize:"Призы",unk:"—"},
   el:{yes:"Да",cond:"С научным руководителем",check:"Уточнить у оргкомитета"},
-  status:{want:"Интересно",prep:"Готовлю",sent:"Подал",done:"Выступил"}
+  status:{want:"В планах",prep:"Пишу",sent:"Отправлено",done:"Участвовал"}
 };
 const STEPS = [["abstract","Подготовить тезисы / статью"],["advisor","Согласовать с научным руководителем"],["form","Заполнить заявку"],["fee","Проверить оргвзнос и условия"],["sent","Отправить и сохранить подтверждение"]];
 const RESULTS = ["Участник","Сертификат участника","Диплом I степени","Диплом II степени","Диплом III степени","Лауреат","Победитель","Благодарность / спецприз"];
 const VIEWS = [
-  {id:"feed",name:"Лента",icon:"M4 6h16M4 12h16M4 18h10"},
+  {id:"feed",name:"Главная",icon:"M4 6h16M4 12h16M4 18h10"},
   {id:"calendar",name:"Календарь",icon:"M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 2v4M16 2v4"},
-  {id:"me",name:"Под мою тему",icon:"m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"},
-  {id:"tracker",name:"Трекер",icon:"M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"},
-  {id:"portfolio",name:"Портфолио",icon:"M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 6V4h6v2M3 13h18"},
+  {id:"me",name:"Подбор",icon:"m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"},
+  {id:"tracker",name:"Заявки",icon:"M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"},
+  {id:"portfolio",name:"Достижения",icon:"M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 6V4h6v2M3 13h18"},
   {id:"sources",name:"Источники",icon:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"}
 ];
 const ic = d => `<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
@@ -173,51 +173,80 @@ function row(x) {
       <div class="o">${esc([x.org, x.city].filter(Boolean).join(" · ") || "Организатор уточняется")}${x.whenLabel && x.start ? ` · проходит ${esc(x.whenLabel)}` : ""}</div>
       <div class="facts">${facts(x)}</div></div>
     <div class="row-r">${st ? `<span class="st-pill">${L.status[st]}</span>` : "<span></span>"}
-      <button class="mark" data-mark="${esc(x.id)}" aria-pressed="${!!st}" aria-label="${st ? "Убрать из трекера" : "Добавить в трекер"}" title="${st ? "В трекере" : "В трекер"}">${I.bm}</button></div>
+      <button class="mark" data-mark="${esc(x.id)}" aria-pressed="${!!st}" aria-label="${st ? "Убрать из заявок" : "Добавить в заявки"}" title="${st ? "В трекере" : "В трекер"}">${I.bm}</button></div>
   </article>`;
 }
 
 /* ───── представления ───── */
 const view = $("view");
+function ringHTML(x, big) {
+  if (!x.dl) return `<div class="ring2 none${big ? " big" : ""}"><span>—</span><small>нет даты</small></div>`;
+  if (x.left < 0) return `<div class="ring2 past${big ? " big" : ""}"><span>✕</span><small>архив</small></div>`;
+  const p = Math.max(8, 100 - Math.min(x.left, 30) / 30 * 100);
+  return `<div class="ring2${x.left <= 3 && !x.deadlineApprox ? " hot" : ""}${big ? " big" : ""}" style="--p:${p}"><span>${x.deadlineApprox ? "≈" : ""}${x.left}</span><small>${plural(x.left, "день", "дня", "дней")}</small></div>`;
+}
+function card2(x) {
+  const m = matches[x.id], st = tracker[x.id];
+  return `<article class="c2${x.open ? "" : " past"}" data-open="${esc(x.id)}" tabindex="0" role="button" aria-label="${esc(x.title)}">
+    <div class="c2-top">${ringHTML(x)}<div class="c2-meta"><span class="c2-kind">${L.kind[x.kind]}${x.isNew ? " · новое" : ""}</span>
+      <span class="c2-date">${x.dl ? (x.deadlineApprox ? "ориентир " : "приём до ") + fmtD(x.deadline) : "срок не указан"}</span></div>
+      ${m ? `<span class="match" title="${esc(m.why)}">★ ${m.score}%</span>` : ""}</div>
+    <h3 class="c2-t">${esc(x.title)}</h3>
+    <div class="o">${esc([x.org, x.city].filter(Boolean).join(" · ") || "Организатор уточняется")}</div>
+    ${x.start ? `<div class="c2-when">${I.cal}${esc(x.whenLabel || fmtD(x.start))}</div>` : ""}
+    <div class="facts">${facts(x)}</div>
+    <div class="c2-foot">${st ? `<span class="st-pill">${L.status[st]}</span>` : "<span></span>"}
+      <button class="add${st ? " on" : ""}" data-mark="${esc(x.id)}" aria-pressed="${!!st}">${st ? "✓ В заявках" : "+ В заявки"}</button></div>
+  </article>`;
+}
 function renderFeed() {
-  const open = EV.filter(x => x.open), hot = open.filter(x => x.left <= 7 && !x.deadlineApprox).sort((a, b) => a.left - b.left);
+  const open = EV.filter(x => x.open).sort((a, b) => a.left - b.left);
+  const next = open.find(x => !x.deadlineApprox) || open[0];
   const list = filtered();
   const groups = [];
-  list.forEach(x => {
-    const ref = ui.sort === "start" ? (x.st || x.dl) : x.dl;
-    const key = ref ? `${ref.getFullYear()}-${String(ref.getMonth()).padStart(2,"0")}` : "none";
-    let g = groups[groups.length - 1];
-    if (!g || g.key !== key) { g = {key, ref, items: []}; groups.push(g); }
-    g.items.push(x);
-  });
-  const mineCount = Object.keys(tracker).length;
-  const matchCount = Object.keys(matches).filter(id => byId(id)?.open).length;
+  const bucket = x => {
+    if (ui.scope === "past") return "Архив";
+    if (!x.dl || x.deadlineApprox) return "Без точного срока";
+    if (x.left < 0) return "Прошли";
+    if (x.left <= 7) return "В ближайшие 7 дней";
+    if (x.left <= 30) return "В течение месяца";
+    return "Позже";
+  };
+  list.forEach(x => { const k = bucket(x); let g = groups.find(g => g.k === k); if (!g) { g = {k, items: []}; groups.push(g); } g.items.push(x); });
+  const order = ["В ближайшие 7 дней", "В течение месяца", "Позже", "Без точного срока", "Прошли", "Архив"];
+  groups.sort((a, b) => order.indexOf(a.k) - order.indexOf(b.k));
+  const cnt = k => EV.filter(x => passChip(x, k) && (ui.scope === "all" || (ui.scope === "open" ? x.open : ui.scope === "upcoming" ? x.upcoming : !x.upcoming))).length;
+  const chk = (k, l) => `<label class="ck"><input type="checkbox" data-chip="${k}"${ui.chips[k] ? " checked" : ""}><span>${l}</span><em>${cnt(k)}</em></label>`;
+  const rad = (name, v, l, cur, n) => `<label class="ck"><input type="radio" name="${name}" data-${name}="${v}"${cur === v ? " checked" : ""}><span>${l}</span>${n != null ? `<em>${n}</em>` : ""}</label>`;
+  const scopeN = s => EV.filter(x => s === "all" || (s === "open" ? x.open : s === "upcoming" ? x.upcoming : !x.upcoming)).length;
+  const active = Object.values(ui.chips).filter(Boolean).length + (ui.topic ? 1 : 0) + (ui.kind ? 1 : 0) + (ui.format ? 1 : 0);
   view.innerHTML = `
-  <section class="hero"><div class="eyebrow">${TODAY.getDate()} ${MONTHS_G[TODAY.getMonth()]} · ${["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"][TODAY.getDay()]}</div><h1 class="h1">Научный календарь</h1>
-    <p class="lead">Дедлайны, события и ваши заявки — на одной шкале времени.</p><div class="rule"><b></b><i></i></div></section>
-  <div class="stats">
-    <div class="card stat gold"><b>${open.length}</b><span>открыт приём заявок</span></div>
-    <div class="card stat"><b>${hot.length}</b><span>горят в ближайшие 7 дней</span></div>
-    <div class="card stat"><b>${matchCount || "—"}</b><span>${matchCount ? "подходят моей теме" : "<a href='#/me'>задайте тему</a> для подбора"}</span></div>
-    <div class="card stat"><b>${mineCount}</b><span>в моём трекере</span></div>
-  </div>
-  ${hot.length && ui.scope === "open" ? `<section class="hot" aria-label="Горящие дедлайны"><div class="hot-h"><span class="dot"></span>Ближайшие дедлайны</div>
-    <div class="hot-grid">${hot.slice(0, 4).map(x => `<button class="hot-card${x.left <= 2 ? " u1" : ""}" data-open="${esc(x.id)}"><span class="cd${x.left > 2 ? " s" : ""}">${cdText(x.left)} · ${fmtD(x.deadline)}</span><h3>${esc(x.title)}</h3><small>${esc(x.org || x.city)}</small></button>`).join("")}</div></section>` : ""}
-  <div class="bar">
-    <div class="bar-row"><div class="seg" role="group" aria-label="Что показывать">
-      ${[["open","Приём открыт"],["upcoming","Предстоящие"],["past","Архив"],["all","Все"]].map(([v, l]) => `<button data-scope="${v}" aria-pressed="${ui.scope === v}">${l}</button>`).join("")}</div>
-      <span class="sp"></span>
-      <label class="sr" for="fSort">Сортировка</label>
-      <select class="sel" id="fSort"><option value="deadline"${ui.sort === "deadline" ? " selected" : ""}>По дедлайну</option><option value="start"${ui.sort === "start" ? " selected" : ""}>По дате проведения</option></select></div>
-    <div class="chips">${CHIPS.map(([k, l]) => `<button class="chip" data-chip="${k}" aria-pressed="${!!ui.chips[k]}">${l}</button>`).join("")}</div>
-    <div class="bar-row">
-      <select class="sel" id="fTopic" aria-label="Тема"><option value="">Все темы</option>${Object.entries(L.topic).map(([k, v]) => `<option value="${k}"${ui.topic === k ? " selected" : ""}>${v}</option>`).join("")}</select>
-      <select class="sel" id="fKind" aria-label="Вид"><option value="">Любой вид</option>${Object.entries(L.kind).map(([k, v]) => `<option value="${k}"${ui.kind === k ? " selected" : ""}>${v}</option>`).join("")}</select>
-      <select class="sel" id="fFmt" aria-label="Формат"><option value="">Любой формат</option><option value="nogo"${ui.format === "nogo" ? " selected" : ""}>Без поездки</option><option value="offline"${ui.format === "offline" ? " selected" : ""}>Только очно</option></select>
-      <button class="btn sm" id="reset">Сбросить</button><span class="sp"></span><span class="count">Показано ${list.length} из ${EV.length}</span></div>
-  </div>
-  ${list.length ? groups.map(g => `<div class="month"><h2>${g.ref ? MONTHS[g.ref.getMonth()] + " " + g.ref.getFullYear() : "Без даты"}</h2><span>${g.items.length} ${plural(g.items.length, "событие", "события", "событий")}</span></div><div class="list">${g.items.map(row).join("")}</div>`).join("")
-    : `<div class="empty"><b>Ничего не найдено</b>Попробуйте снять фильтры или выбрать «Все».<br><br><button class="btn pri" id="reset2">Сбросить фильтры</button></div>`}`;
+  <section class="hero2">
+    <div class="hero2-l"><div class="eyebrow">${TODAY.getDate()} ${MONTHS_G[TODAY.getMonth()]} · ${["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"][TODAY.getDay()]}</div>
+      <h1 class="h1">Научный календарь</h1>
+      <p class="lead">Дедлайны и события в одном месте: найдите площадку, отметьте заявку и не пропустите срок.</p>
+      <div class="hero2-k"><span><b>${open.length}</b> открыт приём</span><span><b>${Object.keys(tracker).length}</b> в заявках</span>${Object.keys(matches).length ? `<span><b>${Object.keys(matches).filter(id => byId(id)?.open).length}</b> под вашу тему</span>` : `<a href="#/me">подобрать под тему →</a>`}</div></div>
+    ${next ? `<aside class="next" aria-label="Ближайший дедлайн"><div class="next-h">Ближайший дедлайн</div>${ringHTML(next, true)}
+      <h2 class="next-t">${esc(next.title)}</h2><div class="o">${esc(next.org || next.city || "")}</div>
+      <div class="next-a"><button class="btn pri sm" data-open="${esc(next.id)}">Открыть</button><button class="btn sm" data-mark="${esc(next.id)}">${tracker[next.id] ? "✓ В заявках" : "+ В заявки"}</button></div></aside>` : ""}
+  </section>
+  <div class="feed-layout">
+    <details class="fpanel"${innerWidth > 980 ? " open" : ""}><summary>Фильтры${active ? ` <b>${active}</b>` : ""}</summary>
+      <div class="fp-g"><h4>Показать</h4>${[["open", "Приём открыт"], ["upcoming", "Скоро пройдут"], ["past", "Архив"], ["all", "Всё"]].map(([v, l]) => rad("scope", v, l, ui.scope, scopeN(v))).join("")}</div>
+      <div class="fp-g"><h4>Для кого</h4>${chk("fit", "Для бакалавров")}${chk("fa", "Финансовый университет")}</div>
+      <div class="fp-g"><h4>Условия</h4>${chk("free", "Без оргвзноса")}${chk("award", "Есть награда")}${chk("remote", "Дистанционно")}</div>
+      <div class="fp-g"><h4>Данные</h4>${chk("isNew", "Недавно добавлены")}${chk("verified", "Проверены")}</div>
+      <div class="fp-g"><h4>Направление</h4><select class="sel" id="fTopic" aria-label="Направление"><option value="">Любое</option>${Object.entries(L.topic).map(([k, v]) => `<option value="${k}"${ui.topic === k ? " selected" : ""}>${v}</option>`).join("")}</select>
+        <select class="sel" id="fKind" aria-label="Вид"><option value="">Любой вид</option>${Object.entries(L.kind).map(([k, v]) => `<option value="${k}"${ui.kind === k ? " selected" : ""}>${v}</option>`).join("")}</select></div>
+      ${active || ui.scope !== "open" ? '<button class="btn sm" id="reset">Сбросить всё</button>' : ""}
+    </details>
+    <div class="feed-main">
+      <div class="toolbar"><div class="count"><b>${list.length}</b> ${plural(list.length, "событие", "события", "событий")}</div>
+        <label class="sr" for="fSort">Сортировка</label><select class="sel" id="fSort"><option value="deadline"${ui.sort === "deadline" ? " selected" : ""}>Сначала ближайший срок</option><option value="start"${ui.sort === "start" ? " selected" : ""}>Сначала ближайшее проведение</option></select></div>
+      ${list.length ? groups.map(g => `<section class="grp"><h2 class="grp-h">${g.k}<span>${g.items.length}</span></h2><div class="cards">${g.items.map(card2).join("")}</div></section>`).join("")
+        : `<div class="empty"><b>Ничего не найдено</b>Снимите часть фильтров или выберите «Всё».<br><br><button class="btn pri" id="reset2">Сбросить</button></div>`}
+    </div>
+  </div>`;
 }
 
 let calM = {y: TODAY.getFullYear(), m: TODAY.getMonth()}, calMode = "all", calSel = iso(TODAY);
@@ -244,7 +273,7 @@ function renderCalendar() {
   const sd = pd(calSel), SD = show("dl") ? dls[calSel] || [] : [], SR = show("ev") ? runs[calSel] || [] : [];
   view.innerHTML = `
   <div class="head-row"><div><div class="eyebrow">Календарь</div><h1 class="h1">Дедлайны и события</h1></div>
-    <div class="seg" role="group" aria-label="Режим">${[["all","Всё"],["dl","Дедлайны"],["ev","Проведение"]].map(([v, l]) => `<button data-cmode="${v}" aria-pressed="${calMode === v}">${l}</button>`).join("")}</div></div>
+    <div class="seg" role="group" aria-label="Режим">${[["all","Всё"],["dl","Сроки подачи"],["ev","Проведение"]].map(([v, l]) => `<button data-cmode="${v}" aria-pressed="${calMode === v}">${l}</button>`).join("")}</div></div>
   <div class="cal-wrap"><div class="card cal">
     <div class="cal-h"><button class="btn icon" data-cnav="-1" aria-label="Предыдущий месяц">${I.left}</button><h2>${MONTHS[calM.m]} ${calM.y}</h2><button class="btn icon" data-cnav="1" aria-label="Следующий месяц">${I.right}</button><button class="btn sm" data-cnav="0">Сегодня</button></div>
     <div class="cal-grid">${["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(w => `<div class="wd">${w}</div>`).join("")}${cells.join("")}</div>
@@ -259,7 +288,7 @@ function renderMe() {
   const rank = Object.entries(matches).map(([id, m]) => ({x: byId(id), m})).filter(r => r.x).sort((a, b) => (b.x.open - a.x.open) || (b.m.score - a.m.score));
   const openRank = rank.filter(r => r.x.open);
   view.innerHTML = `
-  <div class="head-row"><div><div class="eyebrow">Персональный подбор</div><h1 class="h1">Под мою тему</h1><p class="lead">Опишите тему работы — покажем конференции с совпадениями. Всё считается в браузере, данные никуда не уходят.</p></div></div>
+  <div class="head-row"><div><div class="eyebrow">Персональный подбор</div><h1 class="h1">Подбор</h1><p class="lead">Напишите тему работы — отсортируем площадки по совпадению. Расчёт идёт в браузере, данные не передаются.</p></div></div>
   <div class="two"><form class="card form" id="profForm">
     <label class="fld">Тема работы<textarea name="topic" placeholder="Например: цифровизация платёжных систем и риски кибермошенничества">${esc(profile.topic)}</textarea></label>
     <label class="fld">ФИО<input name="name" value="${esc(profile.name)}" autocomplete="name" placeholder="Иванов Иван Иванович"></label>
@@ -269,16 +298,16 @@ function renderMe() {
     <button class="btn pri" type="submit">Подобрать</button><div class="hint">ФИО, вуз и руководитель подставляются в черновик заявки.</div></form>
   <div>${!profile.topic ? `<div class="card empty"><b>Пока тема не задана</b>Заполните форму слева — появится рейтинг совпадений.</div>`
     : !rank.length ? `<div class="card empty"><b>Совпадений нет</b>Попробуйте больше ключевых слов: объект, метод, отрасль.</div>`
-    : `<div class="count" style="margin-bottom:10px">Нашлось ${rank.length}, из них с открытым приёмом — ${openRank.length}</div><div class="list">${rank.slice(0, 40).map(r => row(r.x)).join("")}</div>`}</div></div>`;
+    : `<div class="count" style="margin-bottom:10px">Нашлось ${rank.length}, из них с открытым приёмом — ${openRank.length}</div><div class="cards">${rank.slice(0, 40).map(r => card2(r.x)).join("")}</div>`}</div></div>`;
 }
 
 const COLS = ["want", "prep", "sent", "done"];
 function renderTracker() {
   const ids = Object.keys(tracker).filter(id => byId(id));
   const by = s => ids.map(byId).filter(x => tracker[x.id] === s).sort((a, b) => (a.deadline || "9").localeCompare(b.deadline || "9"));
-  view.innerHTML = `<div class="head-row"><div><div class="eyebrow">Мои заявки</div><h1 class="h1">Трекер</h1><p class="lead">Перетаскивайте карточки между колонками. На телефоне — меняйте статус в карточке мероприятия.</p></div>
-    <div class="count">${ids.length} в работе</div></div>
-    ${ids.length ? "" : `<div class="card empty" style="margin-bottom:16px"><b>Трекер пуст</b>Нажмите на закладку у любой конференции в <a href="#/feed">ленте</a>.</div>`}
+  view.innerHTML = `<div class="head-row"><div><div class="eyebrow">Мои заявки</div><h1 class="h1">Заявки</h1><p class="lead">Передвигайте карточки по этапам. На телефоне этап выбирается в самой карточке.</p></div>
+    <div class="count"><b>${ids.length}</b> в работе</div></div>
+    ${ids.length ? "" : `<div class="card empty" style="margin-bottom:16px"><b>Заявок пока нет</b>Нажмите «+ В заявки» на любой карточке на <a href="#/feed">главной</a>.</div>`}
     <div class="board">${COLS.map(s => `<section class="col" data-col="${s}"><h3>${L.status[s]}<em>${by(s).length}</em></h3>
       ${by(s).map(x => `<button class="kc" draggable="true" data-open="${esc(x.id)}" data-drag="${esc(x.id)}"><b>${esc(x.title)}</b><small><span class="cd${x.open && x.left <= 3 ? " s" : ""}">${x.dl ? (x.open ? "до " + fmtD(x.deadline) + " · " + cdShort(x.left) : "приём закрыт") : "без даты"}</span><br>${esc(x.org || x.city || "")}</small></button>`).join("")}</section>`).join("")}</div>`;
 }
@@ -288,9 +317,9 @@ function renderPortfolio() {
   const items = [...done.map(x => ({id: x.id, title: x.title, org: x.org, date: x.deadline, r: results[x.id] || {}, own: false})),
     ...custom.map(c => ({id: c.id, title: c.title, org: c.org, date: c.date, r: c, own: true}))];
   const dipl = items.filter(i => /Диплом|Лауреат|Победитель/.test(i.r.res || "")).length, pubs = items.filter(i => i.r.pub).length;
-  view.innerHTML = `<div class="head-row"><div><div class="eyebrow">Научные достижения</div><h1 class="h1">Портфолио</h1><p class="lead">Сюда попадают мероприятия со статусом «Выступил» и ваши собственные записи.</p></div>
+  view.innerHTML = `<div class="head-row"><div><div class="eyebrow">Научные достижения</div><h1 class="h1">Достижения</h1><p class="lead">Здесь собираются мероприятия с этапом «Участвовал» и ваши записи.</p></div>
     <button class="btn pri" id="addCustom">+ Добавить участие</button></div>
-  <div class="pf-stats"><div class="card stat gold"><b>${items.length}</b><span>участий</span></div><div class="card stat"><b>${dipl}</b><span>дипломов и призов</span></div><div class="card stat"><b>${pubs}</b><span>публикаций</span></div><div class="card stat"><b>${Object.values(tracker).filter(v => v === "sent").length}</b><span>заявок ждут ответа</span></div></div>
+  <div class="kpis"><span><b>${items.length}</b> участий</span><span><b>${dipl}</b> наград</span><span><b>${pubs}</b> публикаций</span><span><b>${Object.values(tracker).filter(v => v === "sent").length}</b> ждут ответа</span></div>
   ${items.length ? items.map(i => `<div class="card pf-item" data-pf="${esc(i.id)}"><div><b>${esc(i.title)}</b><div class="o">${esc(i.org || "")}${i.date ? " · " + fmtDY(i.date) : ""}</div></div>
     <div class="rw"><select data-pfres aria-label="Результат"><option value="">Результат…</option>${RESULTS.map(r => `<option${i.r.res === r ? " selected" : ""}>${r}</option>`).join("")}</select>
     <input data-pftalk placeholder="Тема доклада" value="${esc(i.r.talk || "")}"><input data-pfpub placeholder="Публикация (сборник, DOI)" value="${esc(i.r.pub || "")}">
@@ -309,7 +338,7 @@ function renderSources() {
   const items = INBOX.items || [], name = id => SRC.find(x => x.id === id)?.name || id;
   view.innerHTML = `<div class="head-row"><div><div class="eyebrow">Откуда данные</div><h1 class="h1">Источники</h1>
     <p class="lead">Сайты и рассылки, которые мы отслеживаем. Скрипт собирает находки во «входящие» — в календарь они попадают только после проверки.</p></div></div>
-  <div class="stats"><div class="card stat gold"><b>${SRC.length}</b><span>источников</span></div><div class="card stat"><b>${SRC.filter(x => x.status === "работает").length}</b><span>читаются скриптом</span></div><div class="card stat"><b>${SRC.filter(x => x.origin === "новый").length}</b><span>добавлено сейчас</span></div><div class="card stat"><b>${items.length}</b><span>находок во входящих</span></div></div>
+  <div class="kpis"><span><b>${SRC.length}</b> источников</span><span><b>${SRC.filter(x => x.status === "работает").length}</b> читаются автоматически</span><span><b>${items.length}</b> находок на проверке</span></div>
   <div class="list">${SRC.map(x => `<div class="card pf-item"><div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap"><span class="src-h">${orgBadge(x.name.replace(/\(.*\)/, ""), true)}<b>${esc(x.name)}</b></span><span class="st-pill">${esc(x.kind)}${x.origin === "новый" ? " · новый" : ""}</span></div>
     <div class="o">${esc(x.scope)}</div><div class="rw" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="fact ${x.status === "работает" ? "good" : "hold"}">${esc(x.status)}</span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Открыть ↗</a>` : ""}</div></div>`).join("")}</div>
   <div class="month"><h2>Входящие находки</h2><span>${INBOX.fetchedAt ? "собрано " + esc(INBOX.fetchedAt.slice(0, 10)) : ""}</span></div>
@@ -325,7 +354,7 @@ function renderChrome() {
   const open = EV.filter(x => x.open), hot = open.filter(x => x.left <= 7 && !x.deadlineApprox).length;
   const cnt = {feed: open.length, me: Object.keys(matches).length || "", tracker: Object.keys(tracker).length || "", portfolio: ""};
   $("nav").innerHTML = VIEWS.map(v => `<a href="#/${v.id}" ${ui.view === v.id ? 'aria-current="page"' : ""}>${ic(v.icon)}${v.name}${cnt[v.id] ? `<span class="n${v.id === "feed" && hot ? " hot" : ""}">${cnt[v.id]}</span>` : ""}</a>`).join("");
-  $("tabbar").innerHTML = VIEWS.map(v => `<a href="#/${v.id}" ${ui.view === v.id ? 'aria-current="page"' : ""}>${ic(v.icon)}${v.name === "Под мою тему" ? "Мне" : v.name}</a>`).join("");
+  $("tabbar").innerHTML = VIEWS.map(v => `<a href="#/${v.id}" ${ui.view === v.id ? 'aria-current="page"' : ""}>${ic(v.icon)}${v.name}</a>`).join("");
   $("todayChip").innerHTML = `Сегодня <b>${TODAY.getDate()} ${MONTHS_G[TODAY.getMonth()]}</b>`;
   const up = DATA.meta.updatedAt ? new Date(DATA.meta.updatedAt) : null;
   $("sideCard").innerHTML = `<b>${EV.length} мероприятий</b><br>${open.length} с открытым приёмом.<br>Данные от ${up ? `${up.getDate()} ${MONTHS_G[up.getMonth()]} ${up.getFullYear()}` : "—"}. Сроки сверяйте по ссылке организатора.`;
@@ -347,7 +376,7 @@ function openDrawer(id) {
     <h2 id="drTitle">${esc(x.title)}</h2><div class="o">${esc([x.org, x.city].filter(Boolean).join(" · ") || "Организатор уточняется")}</div></div>
   <div class="dr-body">
     ${x.dl ? `<div class="cd-big${urgent ? " soon" : x.open ? "" : " past"}"><b>${x.deadlineApprox ? "≈" : ""}${x.left >= 0 ? x.left : "✕"}</b><div><b style="font-size:15px">${x.open ? "до конца приёма " + cdShort(x.left) : "Приём закрыт"}</b><br>${x.deadlineApprox ? "Дедлайн не указан — ориентир: дата проведения " : "Дедлайн: "}${fmtDY(x.deadline)}</div></div>` : ""}
-    <div class="sec"><h4>Статус заявки</h4><div class="seg" role="group" aria-label="Статус">${[["", "Не слежу"], ...Object.entries(L.status)].map(([v, l]) => `<button data-set="${v}" aria-pressed="${st === v}">${l}</button>`).join("")}</div></div>
+    <div class="sec"><h4>Моя заявка</h4><div class="seg" role="group" aria-label="Статус">${[["", "Нет"], ...Object.entries(L.status)].map(([v, l]) => `<button data-set="${v}" aria-pressed="${st === v}">${l}</button>`).join("")}</div></div>
     ${m ? `<div class="trust" style="background:var(--gold-100);color:var(--gold-600)">★<div><b>Совпадение с темой — ${m.score}%.</b> ${esc(m.why)}</div></div>` : ""}
     <div class="kv">
       <div><small>Проходит</small><span>${esc(x.whenLabel || (x.start ? fmtD(x.start) : "уточняется"))}</span></div>
@@ -363,7 +392,7 @@ function openDrawer(id) {
     ${x.note ? `<p style="margin:0">${esc(x.note)}</p>` : ""}${trust}
     <div class="sec"><h4>Чек-лист подачи</h4><ul class="steps">${STEPS.map(([k, l]) => `<li><label><input type="checkbox" data-step="${k}"${stp[k] ? " checked" : ""}><span>${l}</span></label></li>`).join("")}</ul></div>
     <div class="sec"><h4>Заметки</h4><textarea class="notes" id="noteArea" placeholder="Контакты оргкомитета, ссылка на форму, идеи…">${esc(notes[id] || "")}</textarea></div>
-    <div class="sec"><h4>Черновик заявки</h4><pre class="draft" id="draftPre">${esc(draftText(x))}</pre><button class="btn sm" id="copyDraft">${I.copy}Копировать</button>${profile.name ? "" : ' <span class="hint">Заполните профиль в «Под мою тему» — подставлю ФИО и тему.</span>'}</div>
+    <div class="sec"><h4>Шаблон письма</h4><pre class="draft" id="draftPre">${esc(draftText(x))}</pre><button class="btn sm" id="copyDraft">${I.copy}Копировать</button>${profile.name ? "" : ' <span class="hint">Заполните профиль в «Под мою тему» — подставлю ФИО и тему.</span>'}</div>
     <div class="dr-foot">${x.url ? `<a class="btn pri" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${I.ext}Первоисточник</a>` : ""}
       ${x.regUrl ? `<a class="btn" href="${esc(x.regUrl)}" target="_blank" rel="noopener noreferrer">Регистрация</a>` : ""}
       ${x.dl && !x.deadlineApprox ? `<a class="btn" href="${gcal(x)}" target="_blank" rel="noopener noreferrer">${I.cal}В Google Календарь</a>` : ""}
@@ -435,13 +464,13 @@ function csv(list) {
 const tracked = () => Object.keys(tracker).map(byId).filter(Boolean);
 function exportMenu() {
   const m = $("exportMenu");
-  m.innerHTML = [["ics-mine", "Мой трекер → календарь (.ics)", `${tracked().length} событий, с напоминаниями за 3 дня и за день`], ["ics-open", "Все открытые дедлайны → .ics", "Для Google / Apple / Outlook"], ["csv", "Текущая выборка → Excel (.csv)", "То, что сейчас на экране в ленте"], ["json", "Резервная копия (.json)", "Трекер, заметки, портфолио, профиль"], ["import", "Восстановить из копии…", ""]]
+  m.innerHTML = [["ics-mine", "Мои заявки → календарь (.ics)", `${tracked().length} событий, с напоминаниями за 3 дня и за день`], ["ics-open", "Все открытые дедлайны → .ics", "Для Google / Apple / Outlook"], ["csv", "Список с фильтрами → таблица (.csv)", "Открывается в Excel"], ["json", "Резервная копия (.json)", "Трекер, заметки, портфолио, профиль"], ["import", "Восстановить из копии…", ""]]
     .map(([k, a, b]) => `<button role="menuitem" data-exp="${k}"><div>${a}<small>${b}</small></div></button>`).join("");
   m.hidden = !m.hidden;
 }
 function doExport(k) {
   $("exportMenu").hidden = true;
-  if (k === "ics-mine") { const l = tracked(); if (!l.length) return toast("Трекер пуст — добавьте мероприятия"); download("nso-tracker.ics", "text/calendar", ics(l)); }
+  if (k === "ics-mine") { const l = tracked(); if (!l.length) return toast("Заявок пока нет"); download("nso-tracker.ics", "text/calendar", ics(l)); }
   if (k === "ics-open") download("nso-open-deadlines.ics", "text/calendar", ics(EV.filter(x => x.open)));
   if (k === "csv") download("nso-calendar.csv", "text/csv", csv(filtered()), true);
   if (k === "json") download("nso-backup.json", "application/json", JSON.stringify({v: 1, tracker, notes, steps, results, custom, profile}, null, 1));
@@ -498,11 +527,9 @@ document.addEventListener("click", e => {
   const c = s => t.closest(s);
   if (!c(".rel")) $("exportMenu").hidden = true;
   let el;
-  if ((el = c("[data-mark]"))) { e.stopPropagation(); const id = el.dataset.mark; setStatus(id, tracker[id] ? "" : "want"); toast(tracker[id] ? "Добавлено в трекер" : "Убрано из трекера"); return; }
+  if ((el = c("[data-mark]"))) { e.stopPropagation(); const id = el.dataset.mark; setStatus(id, tracker[id] ? "" : "want"); toast(tracker[id] ? "Добавлено в заявки" : "Убрано из заявок"); return; }
   if ((el = c("[data-open]"))) { if (!c(".kc") || !draggedRecently()) openDrawer(el.dataset.open); return; }
-  if ((el = c("[data-scope]"))) { ui.scope = el.dataset.scope; saveUI(); render(); return; }
-  if ((el = c("[data-chip]"))) { ui.chips[el.dataset.chip] = !ui.chips[el.dataset.chip]; saveUI(); render(); return; }
-  if (c("#reset") || c("#reset2")) { ui.topic = ui.kind = ui.format = ""; ui.chips = {}; if (ui.scope === "past") ui.scope = "open"; saveUI(); render(); return; }
+    if (c("#reset") || c("#reset2")) { ui.topic = ui.kind = ui.format = ""; ui.chips = {}; if (ui.scope === "past") ui.scope = "open"; saveUI(); render(); return; }
   if ((el = c("[data-cmode]"))) { calMode = el.dataset.cmode; render(); return; }
   if ((el = c("[data-cnav]"))) { const n = +el.dataset.cnav; if (!n) { calM = {y: TODAY.getFullYear(), m: TODAY.getMonth()}; calSel = iso(TODAY); } else { const d = new Date(calM.y, calM.m + n, 1); calM = {y: d.getFullYear(), m: d.getMonth()}; } render(); return; }
   if ((el = c("[data-day]"))) { calSel = el.dataset.day; render(); if (innerWidth < 1100) document.querySelector(".dayp")?.scrollIntoView({behavior: "smooth", block: "nearest"}); return; }
@@ -520,6 +547,8 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => {
   const t = e.target;
+  if (t.dataset.scope) { ui.scope = t.dataset.scope; saveUI(); render(); return; }
+  if (t.dataset.chip) { ui.chips[t.dataset.chip] = t.checked; saveUI(); render(); return; }
   if (t.id === "fSort") { ui.sort = t.value; saveUI(); render(); }
   else if (t.id === "fTopic") { ui.topic = t.value; saveUI(); render(); }
   else if (t.id === "fKind") { ui.kind = t.value; saveUI(); render(); }
